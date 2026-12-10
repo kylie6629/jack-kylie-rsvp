@@ -6763,5 +6763,36 @@
         .fh-card { margin-top: -110px !important; }
       }
       </style>
+
+      <style>
+      /* v4: cream title, raised cluster, gold CTA, centered invite line */
+      html body section#top.hero .fh-center { justify-content: flex-start !important; padding: 170px 16px 240px !important; }
+      html body section#top.hero .fh-title, html body section#top.hero .fh-title .amp { color: #fff8ec !important; }
+      html body section#top.hero .fh-date { color: #fff8ec !important; }
+      html body section#top.hero .fh-center a, html body section#top.hero .fh-cta, html body section#top.hero .hero-cta { background: linear-gradient(135deg, #c49a58, #a97c3f) !important; color: #ffffff !important; border: none !important; }
+      html body section#top.hero .fh-card-text { text-align: center !important; }
+      </style>
+      <script>
+      (function(){
+        function fix(){
+          var hero = document.querySelector('section#top.hero');
+          if (!hero) return;
+          hero.querySelectorAll('.fh-title, .fh-date, .fh-center a, .fh-cta, .hero-cta, .fh-rule').forEach(function(el){
+            el.removeAttribute('style');
+          });
+          var t = hero.querySelector('.fh-title');
+          if (t) t.style.setProperty('color', '#fff8ec', 'important');
+          var d = hero.querySelector('.fh-date');
+          if (d) d.style.setProperty('color', '#fff8ec', 'important');
+          hero.querySelectorAll('.fh-center a').forEach(function(a){
+            a.style.setProperty('background', 'linear-gradient(135deg,#c49a58,#a97c3f)', 'important');
+            a.style.setProperty('color', '#ffffff', 'important');
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+        else fix();
+        setTimeout(fix, 700); setTimeout(fix, 1800); setTimeout(fix, 3200);
+      })();
+      </script>
 </body>
 </html>
