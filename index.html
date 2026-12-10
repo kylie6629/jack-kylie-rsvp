@@ -6995,5 +6995,33 @@
         setTimeout(fix, 600); setTimeout(fix, 1800);
       })();
       </script>
+
+      <style>
+      /* UI check fix: carousel arrow contrast */
+      button[aria-label="上一張照片"], button[aria-label="下一張照片"] {
+        background: rgba(248,246,241,.95) !important;
+        color: #3E2A20 !important;
+        font-weight: 700 !important;
+        box-shadow: 0 2px 8px rgba(62,42,32,.18) !important;
+      }
+      </style>
+      <script>
+      (function(){
+        function fixAlbumCard(){
+          var els = document.querySelectorAll('a, div, section, article');
+          els.forEach(function(el){
+            if (el.textContent && el.textContent.includes('看即時相簿') && el.textContent.includes('看大家的照片')) {
+              el.style.justifyContent = 'flex-start';
+              el.querySelectorAll('*').forEach(function(ch){
+                if (ch.textContent && ch.textContent.trim() === '看大家的照片，也能下載') {
+                  ch.style.marginTop = '14px';
+                }
+              });
+            }
+          });
+        }
+        setTimeout(fixAlbumCard, 900); setTimeout(fixAlbumCard, 3000);
+      })();
+      </script>
 </body>
 </html>
