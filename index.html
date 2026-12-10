@@ -6261,5 +6261,21 @@
         document.querySelectorAll('section[id], .block[id]').forEach(function(sec){ obs.observe(sec); });
       })();
       </script>
+
+      <script>
+      (function(){
+        var pet = document.getElementById('rsvp-pet');
+        var petField = pet ? pet.closest('.field') : null;
+        var yes = document.getElementById('attend-yes');
+        var no = document.getElementById('attend-no');
+        function sync(){
+          if (!petField || !no) return;
+          var declining = no.getAttribute('aria-checked') === 'true';
+          petField.style.display = declining ? 'none' : '';
+        }
+        [yes, no].forEach(function(b){ if (b) b.addEventListener('click', function(){ setTimeout(sync, 30); }); });
+        sync();
+      })();
+      </script>
 </body>
 </html>
