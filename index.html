@@ -6362,8 +6362,8 @@
 
       <style>
       /* Real paper texture */
-      body { background-image: url('paper-texture.png') !important; background-size: 900px auto !important; background-repeat: repeat !important; background-color: #F8F5EF !important; }
-      .card-luxe, .invitation-card, .detail-card { background-image: url('paper-texture.png') !important; background-size: 700px auto !important; background-repeat: repeat !important; background-color: #fdfbf6 !important; background-blend-mode: multiply !important; }
+      body { background-image: url('paper-texture-seamless.png') !important; background-size: 900px auto !important; background-repeat: repeat !important; background-color: #F8F5EF !important; }
+      .card-luxe, .invitation-card, .detail-card { background-image: url('paper-texture-seamless.png') !important; background-size: 700px auto !important; background-repeat: repeat !important; background-color: #fdfbf6 !important; background-blend-mode: multiply !important; }
       </style>
 
       <style>
@@ -6464,6 +6464,12 @@
         .hero h1, .fh-title { font-size: clamp(2.6rem, 4.5vw, 4.2rem) !important; }
         .invitation-card { max-width: 880px !important; margin-left: auto !important; margin-right: auto !important; }
       }
+      </style>
+
+      <style>
+      /* Seamless paper: mirrored tile, larger repeat */
+      body { background-size: 1400px auto !important; }
+      .card-luxe, .invitation-card { background-size: 1100px auto !important; }
       </style>
 </body>
 </html>
