@@ -6676,5 +6676,21 @@
         setTimeout(restore, 900); setTimeout(restore, 2000);
       })();
       </script>
+
+      <style>
+      /* Cover composition fix: text upper-center, card below */
+      @media (min-width: 900px) {
+        section#top.hero .fh-center { top: 36% !important; transform: translate(-50%,-50%) !important; }
+        .fh-card-wrap { position: relative !important; z-index: 4 !important; margin-top: -70px !important; }
+        .fh-card { margin-left: auto !important; margin-right: auto !important; }
+      }
+      </style>
+
+      <style>
+      /* Couple photo: no cream frame, shadow only */
+      .fh-card-photo, .fh-card-photo img { border: none !important; outline: none !important; }
+      .fh-card-photo { padding: 0 !important; background: none !important; }
+      .fh-card-photo img { border-radius: 12px !important; box-shadow: 0 10px 30px rgba(62,50,38,0.18) !important; }
+      </style>
 </body>
 </html>
