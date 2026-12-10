@@ -7216,5 +7216,42 @@
       nav.quick-nav a[href="#rsvp"] { padding: 6px 14px !important; }
       .fh-card p, .fh-note { max-width: 30rem !important; margin-left: auto !important; margin-right: auto !important; line-height: 1.9 !important; word-break: keep-all !important; text-align: center !important; }
       </style>
+
+      <style>
+      .jk-seal.jk-seal--env {
+        background: radial-gradient(circle at 35% 30%, #FFFDF8 0%, #FBF4E4 45%, #F0E2C6 78%, #E3CFA6 100%) !important;
+        border: 1px solid #D8C9B2 !important;
+        box-shadow: inset 0 2px 3px rgba(255,255,255,.9), inset 0 -3px 6px rgba(150,112,47,.25), inset 0 0 0 4px rgba(216,201,178,.35), 0 6px 14px rgba(62,42,32,.22), 0 2px 4px rgba(62,42,32,.18) !important;
+      }
+      .intro-line { display:block !important; text-align:center !important; line-height:1.9 !important; max-width:32em; margin-left:auto !important; margin-right:auto !important; }
+      </style>
+      <script>
+      (function(){
+        var L2 = '我們特地飛回台灣，想與最親愛的家人們分享這份喜悅。';
+        function clean(){
+          var lines = document.querySelectorAll('.intro-line');
+          var seen = {};
+          lines.forEach(function(el){
+            var t = el.textContent.trim();
+            if (seen[t]) { el.remove(); return; }
+            seen[t] = true;
+            el.style.setProperty('text-align','center','important');
+            el.style.setProperty('line-height','1.9','important');
+            el.style.setProperty('display','block','important');
+          });
+          // also dedupe any stray elements whose exact text is L2 outside .intro-line
+          var all = document.querySelectorAll('p, span, div');
+          var kept = 0;
+          all.forEach(function(el){
+            if (el.children.length === 0 && el.textContent.trim() === L2) {
+              kept++;
+              if (kept > 1) el.remove();
+              else { el.style.setProperty('text-align','center','important'); el.style.setProperty('line-height','1.9','important'); el.style.setProperty('display','block','important'); }
+            }
+          });
+        }
+        setTimeout(clean, 1200); setTimeout(clean, 3200); setTimeout(clean, 5600); setTimeout(clean, 7800);
+      })();
+      </script>
 </body>
 </html>
