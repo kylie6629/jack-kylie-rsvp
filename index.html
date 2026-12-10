@@ -6818,5 +6818,30 @@
       /* Couple photo: deeper layered shadow for depth */
       .fh-card-photo img { box-shadow: 0 2px 6px rgba(62,50,38,0.12), 0 14px 28px rgba(62,50,38,0.18), 0 32px 56px rgba(62,50,38,0.16) !important; }
       </style>
+
+      <style>
+      /* Designed J&K logo replaces text seal */
+      .jk-seal .jk-seal-jk, .jk-seal .jk-seal-diamond, .jk-seal .jk-seal-wed { display: none !important; }
+      .jk-seal { background: transparent !important; border: none !important; box-shadow: none !important; }
+      .jk-seal img.jk-logo-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .jk-seal--hero { width: 92px !important; height: 92px !important; }
+      </style>
+      <script>
+      (function(){
+        function swap(){
+          document.querySelectorAll('.jk-seal').forEach(function(el){
+            if (!el.querySelector('.jk-logo-img')) {
+              var img = document.createElement('img');
+              img.className = 'jk-logo-img';
+              img.src = 'jk-logo-gold.png';
+              img.alt = 'J&K';
+              el.appendChild(img);
+            }
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap);
+        else swap();
+      })();
+      </script>
 </body>
 </html>
