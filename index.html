@@ -222,6 +222,18 @@
       .folds-row > section.tab-visible { display: block; grid-column: 1 / -1; }
       .folds-row details > summary { display: none; }
       @media (min-width: 900px) { .folds-row { max-width: 860px; } }
+
+      /* Sage green accents (Kylie 2026-12-10) */
+      :root { --sage: #7d8f6d; --sage-deep: #5c6e4e; --sage-soft: #eef1e7; }
+      .eyebrow { color: var(--sage-deep) !important; }
+      .fold-tab { border-color: #cfd6c2; }
+      .fold-tab.is-active { background: var(--sage); border-color: var(--sage); color: #fdfcf7; }
+      .note-label { color: var(--sage-deep) !important; }
+      .timeline-dot, .tl-dot { background: var(--sage) !important; }
+      .card-luxe { border-color: #e3e7d8; }
+      .spot-item img { border: 2px solid var(--sage-soft); }
+      a:not(.qn-rsvp):not(.sticky-rsvp):not(.fold-tab) { }
+      .hero .hero-eyebrow, .hero-eyebrow { color: var(--sage-deep) !important; }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
