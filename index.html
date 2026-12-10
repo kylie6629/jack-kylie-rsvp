@@ -45,6 +45,12 @@
       .spot-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
       .spot-item img { width: 118px; height: 82px; object-fit: cover; border-radius: 10px; flex: none; box-shadow: 0 3px 10px rgba(62,50,38,.16); }
       .spot-item .spot-text { flex: 1; min-width: 0; }
+
+      @media (max-width: 640px) {
+        .music-btn, #music-btn {
+          bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+        }
+      }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
