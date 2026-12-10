@@ -6210,5 +6210,25 @@
       .eyebrow::before, .eyebrow::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, transparent, #C9BFA8); }
       .eyebrow::after { background: linear-gradient(to left, transparent, #C9BFA8); }
       </style>
+
+      <script>
+      (function(){
+        // Reorder: venue (01) before schedule (02), matching nav order
+        var venue = document.querySelector('[id="venue"], .venue-block');
+        var sched = document.querySelector('.folds-head, [id="schedule"]');
+        var schedBlock = sched ? sched.closest('.block, section') : null;
+        var venueBlock = venue ? venue.closest('.block, section') : null;
+        if (venueBlock && schedBlock && venueBlock !== schedBlock) {
+          schedBlock.parentNode.insertBefore(venueBlock, schedBlock);
+        }
+        // Renumber eyebrows by visual order
+        var labels = ['01 · DATE & VENUE','02 · SCHEDULE & MORE','03 · RSVP','04 · CONTACT','05 · PHOTOS'];
+        var map = { 'DATE': labels[0], 'SCHEDULE': labels[1], 'RSVP': labels[2], 'CONTACT': labels[3], 'PHOTOS': labels[4] };
+        document.querySelectorAll('.eyebrow').forEach(function(e){
+          var t = e.textContent;
+          for (var k in map) if (t.indexOf(k) > -1) { e.textContent = map[k]; break; }
+        });
+      })();
+      </script>
 </body>
 </html>
