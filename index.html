@@ -6645,5 +6645,36 @@
         setTimeout(fix, 1000); setTimeout(fix, 2200); setTimeout(fix, 3500);
       })();
       </script>
+
+      <style>
+      /* Restore original cover: full-bleed photo, centered text */
+      @media (min-width: 900px) {
+        section#top.hero { position: relative !important; min-height: 100vh !important; padding: 0 !important; overflow: hidden !important; background: none !important; }
+        section#top.hero .fh-photo { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0 !important; box-shadow: none !important; }
+        section#top.hero .fh-photo img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 30% !important; }
+        section#top.hero .fh-shade { display: block !important; }
+        section#top.hero .fh-center { position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%,-58%) !important; width: auto !important; text-align: center !important; align-items: center !important; z-index: 3 !important; background: none !important; }
+        section#top.hero .fh-title { color: #fff8ec !important; text-align: center !important; }
+        section#top.hero .fh-date { color: #fff8ec !important; text-align: center !important; }
+        .fh-card-photo img, .hero img.couple, .invitation-card img { object-fit: contain !important; object-position: center top !important; }
+      }
+      </style>
+      <script>
+      (function(){
+        function restore(){
+          var hero = document.querySelector('section#top.hero');
+          var center = hero && hero.querySelector('.fh-center');
+          if (!hero || !center) return;
+          if (center.parentElement !== hero) hero.appendChild(center);
+          center.removeAttribute('style');
+          var eb = center.querySelector('.split-eyebrow'); if (eb) eb.remove();
+          var title = center.querySelector('.fh-title'); if (title) title.removeAttribute('style');
+          var date = center.querySelector('.fh-date'); if (date) date.removeAttribute('style');
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore);
+        else restore();
+        setTimeout(restore, 900); setTimeout(restore, 2000);
+      })();
+      </script>
 </body>
 </html>
