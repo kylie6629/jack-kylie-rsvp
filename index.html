@@ -6484,5 +6484,19 @@
         section#top.hero p, section#top.hero .fh-sub { color: #6b5a4a !important; text-align: left !important; }
       }
       </style>
+
+      <style>
+      /* Desktop opening v3 — absolute split on real structure */
+      @media (min-width: 900px) {
+        section#top.hero { position: relative !important; display: block !important; min-height: 100vh !important; padding: 0 !important; background: #F8F5EF !important; overflow: hidden !important; }
+        section#top.hero .fh-shade { display: none !important; }
+        section#top.hero .fh-photo { position: absolute !important; top: 110px !important; right: 6vw !important; left: auto !important; width: 42vw !important; height: 76vh !important; border-radius: 18px !important; overflow: hidden !important; transform: none !important; box-shadow: 0 2px 6px rgba(62,50,38,0.08), 0 24px 50px rgba(62,50,38,0.16) !important; }
+        section#top.hero .fh-photo img { position: static !important; width: 100% !important; height: 100% !important; object-fit: cover !important; transform: none !important; }
+        section#top.hero .fh-center { position: absolute !important; top: 50% !important; left: 6vw !important; transform: translateY(-50%) !important; width: 40vw !important; text-align: left !important; align-items: flex-start !important; }
+        section#top.hero .fh-title { color: #3e3226 !important; text-align: left !important; font-size: clamp(2.8rem, 4.6vw, 4.4rem) !important; }
+        section#top.hero .fh-date { color: #6b5a4a !important; text-align: left !important; }
+        section#top.hero .fh-mono, section#top.hero .hero-eyebrow { color: #737D67 !important; text-align: left !important; }
+      }
+      </style>
 </body>
 </html>
