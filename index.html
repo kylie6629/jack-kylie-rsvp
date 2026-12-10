@@ -6549,5 +6549,34 @@
         setTimeout(polish, 700); setTimeout(polish, 1500);
       })();
       </script>
+
+      <style>
+      @media (min-width: 900px) {
+        section#top.hero .fh-center, section#top.hero .fh-center::before, section#top.hero .fh-center::after {
+          background: none !important; background-image: none !important; box-shadow: none !important; filter: none !important; backdrop-filter: none !important;
+        }
+        section#top.hero .fh-center * { text-shadow: none !important; }
+      }
+      </style>
+      <script>
+      (function(){
+        function fix(){
+          if (window.innerWidth < 900) return;
+          var center = document.querySelector('section#top.hero .fh-center');
+          if (!center) return;
+          center.style.background = 'none'; center.style.boxShadow = 'none';
+          if (!center.querySelector('.split-eyebrow')) {
+            var eb = document.createElement('div');
+            eb.className = 'split-eyebrow';
+            eb.textContent = 'SAVE THE DATE';
+            eb.setAttribute('style','color:#737D67;letter-spacing:0.35em;font-size:0.85rem;margin-bottom:16px;text-align:left;');
+            center.insertBefore(eb, center.firstChild);
+          }
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+        else fix();
+        setTimeout(fix, 800); setTimeout(fix, 1800);
+      })();
+      </script>
 </body>
 </html>
