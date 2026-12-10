@@ -199,6 +199,29 @@
         .folds-row details[open] { grid-column: 1 / -1; }
         .folds-row section:has(details[open]) { grid-column: 1 / -1; }
       }
+
+      /* Tabbed folds */
+      .fold-tabs {
+        display: flex; gap: 8px; justify-content: center;
+        grid-column: 1 / -1; flex-wrap: wrap;
+      }
+      .fold-tab {
+        font-family: var(--font-serif);
+        font-size: calc(15px * var(--fs-scale));
+        letter-spacing: 0.1em;
+        padding: 10px 22px;
+        border: 1px solid var(--line, #e5d9c3);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .fold-tab.is-active { background: var(--gold); color: #fff8ec; border-color: var(--gold); font-weight: 700; }
+      .folds-row > section { display: none; }
+      .folds-row > section.tab-visible { display: block; grid-column: 1 / -1; }
+      .folds-row details > summary { display: none; }
+      @media (min-width: 900px) { .folds-row { max-width: 860px; } }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -4206,6 +4229,12 @@
           </section>
 
           <div class="folds-row">
+        <div class="fold-tabs" role="tablist" aria-label="流程、菜單與景點">
+          <button type="button" class="fold-tab is-active" data-tab="0" role="tab" aria-selected="true">當天流程</button>
+          <button type="button" class="fold-tab" data-tab="2" role="tab" aria-selected="false">菜單</button>
+          <button type="button" class="fold-tab" data-tab="1" role="tab" aria-selected="false">飯後散步</button>
+        </div>
+
           <!-- Schedule -->
           <section class="block reveal-on-scroll" id="schedule">
             <details class="card-luxe menu-fold schedule-fold">
@@ -5851,5 +5880,24 @@
         })();
 </script>
       <a class="sticky-rsvp" href="#rsvp">敬請回覆 RSVP</a>
-  </body>
+  
+      <script>
+      (function(){
+        var row = document.querySelector('.folds-row');
+        if(!row) return;
+        var sections = row.querySelectorAll(':scope > section');
+        var tabs = row.querySelectorAll('.fold-tab');
+        sections.forEach(function(sec){ var d = sec.querySelector('details'); if(d) d.open = true; });
+        function show(idx){
+          sections.forEach(function(sec,i){ sec.classList.toggle('tab-visible', i===idx); });
+          tabs.forEach(function(t){ var on = +t.dataset.tab===idx; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
+        }
+        tabs.forEach(function(t){ t.addEventListener('click', function(){ show(+t.dataset.tab); }); });
+        show(0);
+        // nav anchors to #menu open the menu tab
+        document.querySelectorAll('a[href="#menu"]').forEach(function(a){ a.addEventListener('click', function(){ show(2); }); });
+        document.querySelectorAll('a[href="#schedule"]').forEach(function(a){ a.addEventListener('click', function(){ show(0); }); });
+      })();
+      </script>
+</body>
 </html>
