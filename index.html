@@ -7154,5 +7154,31 @@
         setTimeout(fixIntro, 800); setTimeout(fixIntro, 2400); setTimeout(fixIntro, 4800);
       })();
       </script>
+
+      <style>
+      .stacked-photo {
+        transform: rotate(-1.4deg) !important;
+        border: 10px solid #FFFDF8 !important;
+        border-radius: 6px !important;
+        box-shadow: 0 18px 34px rgba(62,42,32,.20), 0 4px 10px rgba(62,42,32,.14) !important;
+        margin-top: 20px !important;
+        margin-bottom: -26px !important;
+        position: relative;
+        z-index: 3;
+      }
+      </style>
+      <script>
+      (function(){
+        function stack(){
+          var imgs = document.querySelectorAll('.fh-card-wrap img, .invitation-card img, .invite-card img');
+          imgs.forEach(function(img){
+            if (img.classList.contains('jk-logo-img')) return;
+            if (img.naturalWidth && img.naturalWidth < 200) return;
+            img.classList.add('stacked-photo');
+          });
+        }
+        setTimeout(stack, 900); setTimeout(stack, 2600); setTimeout(stack, 5000);
+      })();
+      </script>
 </body>
 </html>
