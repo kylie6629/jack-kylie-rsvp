@@ -5918,5 +5918,30 @@
       .eyebrow { color: #5c6e4e !important; }
       .note-label { color: #5c6e4e !important; }
       </style>
+
+      <script>
+      // Hero RSVP button: open the envelope first, then jump to the form
+      (function(){
+        var btn = document.querySelector('a[href="#rsvp"][style*="敬請回覆"], .hero a[href="#rsvp"]');
+        var links = document.querySelectorAll('.env-cover a[href="#rsvp"], .cover a[href="#rsvp"]');
+        function wire(a){
+          a.addEventListener('click', function(e){
+            var cover = document.querySelector('.env-cover');
+            var opened = cover && (cover.classList.contains('is-open') || cover.classList.contains('opened') || cover.style.display==='none');
+            if(cover && !opened){
+              e.preventDefault();
+              var seal = cover.querySelector('.env-seal, .seal, button');
+              if(seal) seal.click();
+              setTimeout(function(){
+                var t = document.getElementById('rsvp');
+                if(t) t.scrollIntoView({behavior:'smooth'});
+              }, 1600);
+            }
+          });
+        }
+        links.forEach(wire);
+        if(btn) wire(btn);
+      })();
+      </script>
 </body>
 </html>
