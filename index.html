@@ -6794,5 +6794,24 @@
         setTimeout(fix, 700); setTimeout(fix, 1800); setTimeout(fix, 3200);
       })();
       </script>
+
+      <style>
+      /* v5: title cream — kill background-clip shimmer */
+      html body section#top.hero .fh-title, html body section#top.hero .fh-title .amp, html body .hero h1 { background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; -webkit-text-fill-color: #fff8ec !important; color: #fff8ec !important; animation: none !important; }
+      </style>
+      <script>
+      (function(){
+        function fix(){
+          var t = document.querySelector('section#top.hero .fh-title');
+          if (!t) return;
+          t.style.setProperty('-webkit-text-fill-color', '#fff8ec', 'important');
+          t.style.setProperty('background', 'none', 'important');
+          t.style.setProperty('animation', 'none', 'important');
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+        else fix();
+        setTimeout(fix, 800); setTimeout(fix, 2000);
+      })();
+      </script>
 </body>
 </html>
