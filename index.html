@@ -37,6 +37,10 @@
           box-shadow: 0 8px 24px rgba(62, 50, 38, 0.28);
         }
       }
+
+      .vp-slide figcaption, .venue-photos-block .vp-slide figcaption {
+        color: #fff8ec !important;
+      }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -3867,6 +3871,7 @@
         <p class="env-zh">誠摯邀請您參與我們的家宴</p>
         <p class="env-date">2027 年 4 月 17 日（週六）· 午餐</p><p class="note-zh">請於 2026 年 12 月 31 日前回覆，謝謝您。</p>
         <p class="env-coverlines">新月梧桐三義店 · 苗栗三義</p>
+        <p style="margin-top:20px"><a href="#rsvp" style="display:inline-block;padding:12px 36px;border-radius:999px;background:var(--gold);color:#fff;font-family:var(--font-sans);font-size:calc(15px * var(--fs-scale));font-weight:700;letter-spacing:.08em;text-decoration:none">敬請回覆 RSVP</a></p>
         <div class="env-scene" aria-hidden="true">
           <div class="env-wiggle">
           <div class="env">
@@ -5667,7 +5672,7 @@
               var t = g.querySelector('.form-group-title');
               if (!t) return;
               var name = t.textContent.trim();
-              if (name === '基本資料' || name === '出席回覆') return;
+              if (name === '基本資料' || name === '出席回覆' || name.indexOf('想告訴') === 0) return;
               g.style.display = declining ? 'none' : '';
             });
           }
