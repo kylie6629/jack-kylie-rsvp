@@ -6578,5 +6578,36 @@
         setTimeout(fix, 800); setTimeout(fix, 1800);
       })();
       </script>
+
+      <style>
+      /* Restore original cover layout; smaller RSVP button; photo no beige border */
+      nav.quick-nav .qn-rsvp { padding: 6px 14px !important; font-size: 0.92rem !important; border-radius: 8px !important; }
+      .fh-card-photo, .fh-card-photo img, .hero img { border: none !important; outline: none !important; }
+      @media (min-width: 900px) {
+        section#top.hero { position: relative !important; min-height: 92vh !important; overflow: hidden !important; background: none !important; }
+        section#top.hero .fh-photo { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0 !important; box-shadow: none !important; }
+        section#top.hero .fh-photo img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+        section#top.hero .fh-center { position: absolute !important; inset: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; z-index: 3 !important; }
+        section#top.hero .fh-title { color: #fff8ec !important; text-align: center !important; }
+        section#top.hero .fh-date { color: #fff8ec !important; text-align: center !important; }
+        section#top.hero .fh-shade { display: block !important; }
+      }
+      </style>
+      <script>
+      (function(){
+        function restore(){
+          var hero = document.querySelector('section#top.hero');
+          if (!hero) return;
+          var center = hero.querySelector('.fh-center');
+          if (center && center.parentElement !== hero) hero.appendChild(center);
+          hero.querySelectorAll('div[style*="40vw"]').forEach(function(d){ if (!d.querySelector('.fh-center')) d.remove(); });
+          var eb = center && center.querySelector('.split-eyebrow');
+          if (eb) eb.remove();
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore);
+        else restore();
+        setTimeout(restore, 900); setTimeout(restore, 2000);
+      })();
+      </script>
 </body>
 </html>
