@@ -26,7 +26,7 @@
         color-scheme: light;
         /* Text-size multiplier, fixed at 1: every font-size in this sheet
            is calc(<base> * var(--fs-scale)) at the size as designed. */
-        --fs-scale: 1;
+        --fs-scale: 1.1;
         --bg: #faf5ec;
         /* The one paper stock for the whole card: a warm white shared
            by the envelope's letter and every interior card (see the
@@ -1518,7 +1518,7 @@
         background: var(--surface);
         color: var(--text);
         border-radius: var(--radius);
-        padding: 12px;
+        padding: 14px 12px;
         text-align: center;
         font-size: calc(15px * var(--fs-scale));
         font-family: inherit;
@@ -1544,7 +1544,7 @@
         background: var(--surface);
         color: var(--text);
         border-radius: 8px;
-        padding: 10px 16px;
+        padding: 14px 16px;
         text-align: left;
         font-size: calc(15px * var(--fs-scale));
         font-family: inherit;
@@ -1576,8 +1576,8 @@
       .return-note { margin-top: 16px; }
       .stepper { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
       .stepper button {
-        width: 40px;
-        height: 40px;
+        width: 48px;
+        height: 48px;
         border-radius: 999px;
         border: 1px solid var(--border);
         background: var(--bg);
@@ -4351,6 +4351,7 @@
               <div class="thanks-confetti" id="thanks-confetti" aria-hidden="true"></div>
               <p class="thanks-title">謝謝您的回覆！</p>
               <p class="thanks-note" id="thanks-note"></p>
+              <p class="thanks-note">如需修改回覆，請聯絡新人。</p>
               <button type="button" class="again-btn" id="again-btn">再填一筆回覆</button>
             </div>
 
