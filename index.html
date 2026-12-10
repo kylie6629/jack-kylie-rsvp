@@ -6406,5 +6406,50 @@
       #transport .venue-leg .k { border-left: 3px solid #a87f45 !important; padding-left: 10px !important; line-height: 1.6 !important; }
       #transport .venue-leg { border-bottom: 1px solid rgba(169,181,160,0.4) !important; }
       </style>
+
+      <style>
+      /* Depth + motion package */
+      .card-luxe, .invitation-card, .detail-card { box-shadow: 0 2px 6px rgba(62,50,38,0.08), 0 18px 40px rgba(62,50,38,0.12) !important; }
+      .vp-carousel { box-shadow: 0 2px 6px rgba(62,50,38,0.08), 0 18px 40px rgba(62,50,38,0.14) !important; }
+      .reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal-on-scroll.is-in { opacity: 1; transform: none; }
+      .fh-photo img { will-change: transform; }
+      .vp-slide.on img, .vp-carousel .on img { animation: kenburns 7s ease forwards; }
+      @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.06); } }
+      .hero h1, .fh-title { background: linear-gradient(100deg, #3e3226 40%, #c9a45c 50%, #3e3226 60%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.6s ease 0.8s 1 forwards; }
+      @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+      .card-luxe { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+      .card-luxe:hover { transform: translateY(-3px); }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal-on-scroll { opacity: 1 !important; transform: none !important; transition: none !important; }
+        .vp-slide.on img, .vp-carousel .on img, .hero h1, .fh-title { animation: none !important; }
+      }
+      </style>
+      <script>
+      (function(){
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced && 'IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target);} }); }, {threshold: 0.12});
+          document.querySelectorAll('.reveal-on-scroll').forEach(function(el){ io.observe(el); });
+          var photo = document.querySelector('.fh-photo img');
+          if (photo) {
+            var ticking = false;
+            window.addEventListener('scroll', function(){
+              if (!ticking) { ticking = true; requestAnimationFrame(function(){ var y = window.scrollY; if (y < window.innerHeight) photo.style.transform = 'translateY(' + (y*0.18) + 'px) scale(1.08)'; ticking = false; }); }
+            }, {passive: true});
+          }
+        } else {
+          document.querySelectorAll('.reveal-on-scroll').forEach(function(el){ el.classList.add('is-in'); });
+        }
+      })();
+      </script>
+
+      <style>
+      /* Stroll hierarchy: clear heading vs body */
+      .spot-item { margin-bottom: 22px !important; }
+      .spot-text .k { display: block !important; font-family: "Noto Serif TC", serif !important; font-size: 1.12rem !important; font-weight: 600 !important; color: #3e3226 !important; margin-bottom: 6px !important; letter-spacing: 0.04em !important; }
+      .spot-text .k a { text-decoration: none !important; border-bottom: 1px solid rgba(168,127,69,0.5) !important; }
+      .spot-text { font-size: 0.95rem !important; color: #6b5a4a !important; line-height: 1.8 !important; }
+      </style>
 </body>
 </html>
