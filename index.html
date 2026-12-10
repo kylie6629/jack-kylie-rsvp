@@ -7050,5 +7050,29 @@
       .vp-dot.active, .vp-dot[aria-current="true"] { background: #96702F !important; }
       nav.quick-nav a.active, nav.quick-nav a[aria-current="true"] { color: #96702F !important; border-bottom-color: #96702F !important; }
       </style>
+
+      <style>
+      /* Restore original fonts */
+      body { font-family: 'Noto Serif TC', 'Cormorant Garamond', serif !important; }
+      h1, h2, h3, .fh-title, .what.zh, .spot-text .k, .detail-value, .zh { font-family: 'Noto Serif TC', 'Cormorant Garamond', serif !important; }
+      .eyebrow, .detail-label, .k, .fh-mono, .en-small, .small-en, nav.quick-nav a, .fold-tab {
+        font-family: 'Cormorant Garamond', 'Noto Serif TC', serif !important;
+        font-weight: 600 !important;
+        letter-spacing: .12em;
+      }
+      p, li, .detail-desc, .spot-text, small, .caption, .vp-caption, button, input, select, textarea, label {
+        font-family: 'Noto Sans TC', 'Noto Serif TC', sans-serif !important;
+      }
+      /* Nav RSVP button: remove extra bottom space (fat button fix) */
+      nav.quick-nav { align-items: center !important; }
+      nav.quick-nav .qn-rsvp, nav.quick-nav a[href="#rsvp"] {
+        padding: 6px 16px !important;
+        margin: 0 !important;
+        line-height: 1.2 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        height: auto !important;
+      }
+      </style>
 </body>
 </html>
