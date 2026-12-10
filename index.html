@@ -6870,5 +6870,17 @@
         setTimeout(fixEnv, 900); setTimeout(fixEnv, 2100); setTimeout(fixEnv, 3500);
       })();
       </script>
+
+      <script>
+      (function(){
+        function restoreEnv(){
+          var el = document.querySelector('.jk-seal--env');
+          if (!el || el.dataset.restored) return; el.dataset.restored = '1';
+          el.innerHTML = '<span class="jk-seal-jk">JK</span><span class="jk-seal-diamond"></span><span class="jk-seal-wed">WEDDING</span>';
+          el.style.background = ''; el.style.border = ''; el.style.boxShadow = '';
+        }
+        setTimeout(restoreEnv, 1000); setTimeout(restoreEnv, 2200); setTimeout(restoreEnv, 3600); setTimeout(restoreEnv, 5000);
+      })();
+      </script>
 </body>
 </html>
