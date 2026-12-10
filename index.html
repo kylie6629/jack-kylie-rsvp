@@ -6525,5 +6525,29 @@
         setTimeout(splitHero, 600);
       })();
       </script>
+
+      <script>
+      (function(){
+        function polish(){
+          if (window.innerWidth < 900) return;
+          var hero = document.querySelector('section#top.hero');
+          if (!hero) return;
+          hero.querySelectorAll('.fh-shade').forEach(function(el){ el.style.display = 'none'; });
+          var col = hero.querySelector('div[style*="40vw"]');
+          if (col) col.style.left = '8vw';
+          var center = hero.querySelector('.fh-center');
+          if (center) {
+            center.style.paddingLeft = '12px';
+            var mono = center.querySelector('.fh-mono');
+            if (mono) mono.setAttribute('style','display:block;color:#737D67;letter-spacing:0.35em;text-align:left;margin-bottom:14px;');
+            var date = center.querySelector('.fh-date');
+            if (date) date.setAttribute('style','color:#6b5a4a;text-align:left;filter:none;text-shadow:none;');
+          }
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', polish);
+        else polish();
+        setTimeout(polish, 700); setTimeout(polish, 1500);
+      })();
+      </script>
 </body>
 </html>
