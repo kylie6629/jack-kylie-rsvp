@@ -155,6 +155,18 @@
 
       .top-nav { flex-wrap: wrap; row-gap: 6px; }
       @media (max-width: 640px) { .top-nav { gap: 12px; } }
+
+      /* Quick-jump bar: sticky + gold RSVP pill */
+      .quick-jump, .quick-nav {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(250,245,236,0.97);
+        box-shadow: 0 4px 18px rgba(62,50,38,0.08);
+      }
+      .qn-rsvp {
+        background: var(--gold); color: #fff8ec !important;
+        padding: 5px 14px; border-radius: 999px; font-weight: 700;
+      }
+      section[id], details[id], h2[id] { scroll-margin-top: 76px; }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -4037,7 +4049,7 @@
              is the floating button at the bottom-right, not part of
              this row. -->
         <nav class="quick-nav" aria-label="快速跳轉">
-          <a href="#top">首頁</a><span class="qn-sep" aria-hidden="true">·</span><a href="#venue">場地</a><span class="qn-sep" aria-hidden="true">·</span><a href="#transport">交通</a><span class="qn-sep" aria-hidden="true">·</span><a href="#schedule">當天流程</a><span class="qn-sep" aria-hidden="true">·</span><a href="#menu">菜單</a><span class="qn-sep" aria-hidden="true">·</span><a href="#rsvp">敬請回覆</a><span class="qn-sep" aria-hidden="true">·</span><a href="#contact">聯絡窗口</a><span class="qn-sep" aria-hidden="true">·</span><a href="#photos">照片上傳</a>
+          <a href="#top">首頁</a><span class="qn-sep" aria-hidden="true">·</span><a href="#venue">場地</a><span class="qn-sep" aria-hidden="true">·</span><a href="#transport">交通</a><span class="qn-sep" aria-hidden="true">·</span><a href="#schedule">當天流程</a><span class="qn-sep" aria-hidden="true">·</span><a href="#menu">菜單</a><span class="qn-sep" aria-hidden="true">·</span><a href="#rsvp" class="qn-rsvp">敬請回覆</a><span class="qn-sep" aria-hidden="true">·</span><a href="#contact">聯絡窗口</a><span class="qn-sep" aria-hidden="true">·</span><a href="#photos">照片上傳</a>
         </nav>
 
         <!-- Hero: fairytale first screen — the bride holding an
@@ -4051,17 +4063,6 @@
              front portrait. The elements reveal in
              stages as the envelope cover dissolves (see the reveal
              rules in the stylesheet and the envelope script). -->
-        
-        <nav class="top-nav" aria-label="網站導覽">
-          <a href="#top">首頁</a>
-          <a href="#venue">場地</a>
-          <a href="#transport">交通</a>
-          <a href="#schedule">當天流程</a>
-          <a href="#menu">菜單</a>
-          <a href="#rsvp" class="nav-rsvp">敬請回覆</a>
-          <a href="#contact">聯絡窗口</a>
-          <a href="#photos">照片上傳</a>
-        </nav>
         <div class="quick-links" aria-label="快速連結">
           <a href="#schedule"><span class="ql-icon">▦</span>流程</a>
           <a href="#venue"><span class="ql-icon">⌂</span>地點</a>
