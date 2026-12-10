@@ -184,6 +184,21 @@
         .folds-row > *:nth-child(2) { order: 3; }
         .folds-row > *:nth-child(3) { order: 2; }
       }
+
+      /* Desktop folds: 3-across headers; opened fold spans full width */
+      @media (min-width: 900px) {
+        .folds-row {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr);
+          align-items: start;
+          max-width: 1080px;
+          gap: 16px;
+        }
+        .folds-row > *:nth-child(2) { order: 3; }
+        .folds-row > *:nth-child(3) { order: 2; }
+        .folds-row details[open] { grid-column: 1 / -1; }
+        .folds-row section:has(details[open]) { grid-column: 1 / -1; }
+      }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -4066,7 +4081,7 @@
              is the floating button at the bottom-right, not part of
              this row. -->
         <nav class="quick-nav" aria-label="快速跳轉">
-          <a href="#top">首頁</a><span class="qn-sep" aria-hidden="true">·</span><a href="#venue">場地</a><span class="qn-sep" aria-hidden="true">·</span><a href="#transport">交通</a><span class="qn-sep" aria-hidden="true">·</span><a href="#schedule">當天流程</a><span class="qn-sep" aria-hidden="true">·</span><a href="#menu">菜單</a><span class="qn-sep" aria-hidden="true">·</span><a href="#rsvp" class="qn-rsvp">敬請回覆</a><span class="qn-sep" aria-hidden="true">·</span><a href="#contact">聯絡窗口</a><span class="qn-sep" aria-hidden="true">·</span><a href="#photos">照片上傳</a>
+          <a href="#top">首頁</a><span class="qn-sep" aria-hidden="true">·</span><a href="#venue">場地</a><span class="qn-sep" aria-hidden="true">·</span><a href="#transport">交通</a><span class="qn-sep" aria-hidden="true">·</span><a href="#schedule">當天流程</a><span class="qn-sep" aria-hidden="true">·</span><a href="#menu">菜單</a><span class="qn-sep" aria-hidden="true">·</span><a href="#contact">聯絡窗口</a><span class="qn-sep" aria-hidden="true">·</span><a href="#photos">照片上傳</a><span class="qn-sep" aria-hidden="true">·</span><a href="#rsvp" class="qn-rsvp">敬請回覆</a>
         </nav>
 
         <!-- Hero: fairytale first screen — the bride holding an
