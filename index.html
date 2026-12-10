@@ -61,6 +61,17 @@
         color: var(--gold);
         margin-bottom: 2px;
       }
+
+      /* Folds stack in one centered column on desktop too */
+      .folds-row {
+        display: flex !important;
+        flex-direction: column;
+        gap: 18px;
+        max-width: 760px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .folds-row > * { width: 100%; }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
