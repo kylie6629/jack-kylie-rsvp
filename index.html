@@ -171,6 +171,19 @@
       /* Venue carousel: display at native-ish size for sharpness */
       .vp-carousel { max-width: 600px; margin-left: auto; margin-right: auto; }
       .vp-slide img { image-rendering: auto; }
+
+      /* Desktop: three folds side by side; 飯後散步 third */
+      @media (min-width: 900px) {
+        .folds-row {
+          flex-direction: row !important;
+          align-items: flex-start;
+          max-width: 1080px;
+          gap: 16px;
+        }
+        .folds-row > * { flex: 1 1 0; min-width: 0; }
+        .folds-row > *:nth-child(2) { order: 3; }
+        .folds-row > *:nth-child(3) { order: 2; }
+      }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
