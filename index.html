@@ -5899,7 +5899,7 @@
         if(!row) return;
         var sections = row.querySelectorAll(':scope > section');
         var tabs = row.querySelectorAll('.fold-tab');
-        sections.forEach(function(sec){ var d = sec.querySelector('details'); if(d) d.open = true; });
+        sections.forEach(function(sec){ sec.querySelectorAll('details').forEach(function(d){ d.open = true; }); });
         function show(idx){
           sections.forEach(function(sec,i){ sec.classList.toggle('tab-visible', i===idx); });
           tabs.forEach(function(t){ var on = +t.dataset.tab===idx; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
@@ -5911,5 +5911,12 @@
         document.querySelectorAll('a[href="#schedule"]').forEach(function(a){ a.addEventListener('click', function(){ show(0); }); });
       })();
       </script>
+
+      <style>
+      /* Sage overrides (final) */
+      .fold-tab.is-active { background: #7d8f6d !important; border-color: #7d8f6d !important; color: #fdfcf7 !important; }
+      .eyebrow { color: #5c6e4e !important; }
+      .note-label { color: #5c6e4e !important; }
+      </style>
 </body>
 </html>
