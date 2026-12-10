@@ -6692,5 +6692,15 @@
       .fh-card-photo { padding: 0 !important; background: none !important; }
       .fh-card-photo img { border-radius: 12px !important; box-shadow: 0 10px 30px rgba(62,50,38,0.18) !important; }
       </style>
+
+      <style>
+      /* Cover composition v2: card overlap sized to clear text */
+      @media (min-width: 900px) {
+        section#top.hero { min-height: 88vh !important; }
+        section#top.hero .fh-center { top: 33% !important; }
+        .fh-card { margin-top: -170px !important; }
+        .fh-card-photo, .fh-card-photo img { border: none !important; }
+      }
+      </style>
 </body>
 </html>
