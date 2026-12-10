@@ -6718,5 +6718,42 @@
       /* Venue photos: soft filter only, no green tint */
       .vp-carousel img { filter: saturate(0.94) contrast(0.97) brightness(1.02) sepia(0.05) !important; }
       </style>
+
+      <style>
+      /* FINAL cover rebuild — authoritative */
+      html body section#top.hero { position: relative !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: transparent !important; }
+      html body section#top.hero .fh-photo { position: relative !important; inset: auto !important; width: 100% !important; height: 88vh !important; min-height: 540px !important; overflow: hidden !important; border-radius: 0 !important; box-shadow: none !important; order: 0 !important; }
+      html body section#top.hero .fh-photo > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 30% !important; transform: none !important; }
+      html body section#top.hero .fh-shade { display: block !important; position: absolute !important; inset: 0 !important; background: linear-gradient(180deg, rgba(40,30,18,0.18), rgba(40,30,18,0.05) 40%, rgba(40,30,18,0.28)) !important; z-index: 1 !important; }
+      html body section#top.hero .fh-center { position: absolute !important; inset: 0 !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; padding: 110px 16px 130px !important; box-sizing: border-box !important; background: transparent !important; z-index: 2 !important; }
+      html body section#top.hero .fh-title { position: static !important; color: #fff8ec !important; text-shadow: 0 2px 18px rgba(40,28,12,0.45) !important; text-align: center !important; margin: 0 !important; }
+      html body section#top.hero .fh-date { position: static !important; color: #fff8ec !important; text-shadow: 0 1px 12px rgba(40,28,12,0.5) !important; text-align: center !important; }
+      html body section#top.hero .fh-card-wrap { position: relative !important; z-index: 3 !important; margin-top: -110px !important; }
+      html body section#top.hero .fh-card-photo { padding: 0 !important; background: none !important; border: none !important; box-shadow: 0 18px 40px rgba(62,50,38,0.20) !important; border-radius: 14px !important; overflow: hidden !important; }
+      html body section#top.hero .fh-card-photo img { display: block !important; width: 100% !important; height: auto !important; object-fit: contain !important; border: none !important; outline: none !important; box-shadow: none !important; }
+      </style>
+      <script>
+      (function(){
+        function fix(){
+          var hero = document.querySelector('section#top.hero');
+          if (!hero) return;
+          var photo = hero.querySelector('.fh-photo');
+          var center = hero.querySelector('.fh-center');
+          if (photo && center && center.parentElement !== photo) photo.appendChild(center);
+          [center, photo, hero.querySelector('.fh-card-photo')].forEach(function(el){ if (el) el.removeAttribute('style'); });
+          var eb = center && center.querySelector('.split-eyebrow');
+          if (eb) eb.remove();
+          hero.querySelectorAll('div').forEach(function(d){ if (d.style && d.style.width === '40vw' && !d.querySelector('.fh-center')) d.remove(); });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+        else fix();
+        setTimeout(fix, 600); setTimeout(fix, 1500); setTimeout(fix, 3000);
+      })();
+      </script>
+
+      <style>
+      /* Uniform section spacing */
+      main > section:not(#top), .section { padding-top: 64px !important; padding-bottom: 64px !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+      </style>
 </body>
 </html>
