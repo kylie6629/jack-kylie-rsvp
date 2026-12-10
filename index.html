@@ -6912,5 +6912,25 @@
         setTimeout(finalLogo, 5600); setTimeout(finalLogo, 7000);
       })();
       </script>
+
+      <style>
+      /* Nav: remove blank space under gold button */
+      nav.quick-nav { padding-top: 6px !important; padding-bottom: 6px !important; align-items: center !important; }
+      nav.quick-nav .qn-rsvp, nav.quick-nav a[href="#rsvp"] { padding-top: 5px !important; padding-bottom: 5px !important; margin: 0 !important; }
+      </style>
+      <script>
+      (function(){
+        function tidy(){
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          var n;
+          while (n = walker.nextNode()) {
+            if (n.nodeValue.includes('雖然我們遠居加拿大')) n.nodeValue = '雖然遠居加拿大，家人永遠是我們的第一優先。我們特地飛回台灣，想與最親愛的家人們分享這份喜悅。';
+            if (n.nodeValue.includes('我們很開心能與大家分享這份喜悅')) n.nodeValue = '本次為小型家宴、席位有限，無法邀請所有親友，深感抱歉。謝謝每一位給予祝福的您，您的心意我們都收到了。';
+            if (n.nodeValue.includes('穿著婚紗禮服，在雪山湖畔')) n.nodeValue = '';
+          }
+        }
+        setTimeout(tidy, 700); setTimeout(tidy, 2500);
+      })();
+      </script>
 </body>
 </html>
