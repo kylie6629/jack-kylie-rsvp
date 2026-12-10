@@ -6391,5 +6391,20 @@
       .detail-value { font-family: "Noto Serif TC", serif !important; color: #3e3226 !important; font-weight: 600 !important; }
       .detail-desc { font-family: "Noto Serif TC", serif !important; color: #6b5a4a !important; font-weight: 400 !important; }
       </style>
+
+      <style>
+      /* Venue photos: smaller display for sharper look */
+      .vp-carousel { max-width: 640px !important; margin-left: auto !important; margin-right: auto !important; }
+      .vp-carousel img { image-rendering: auto !important; }
+      </style>
+
+      <style>
+      /* Transport list refinement */
+      #transport .detail-label { font-size: 1.05rem !important; }
+      #transport .venue-leg { grid-template-columns: 7.5em 1fr !important; gap: 18px !important; align-items: start !important; }
+      #transport .venue-leg .k::before, #transport .venue-leg::before { display: none !important; }
+      #transport .venue-leg .k { border-left: 3px solid #a87f45 !important; padding-left: 10px !important; line-height: 1.6 !important; }
+      #transport .venue-leg { border-bottom: 1px solid rgba(169,181,160,0.4) !important; }
+      </style>
 </body>
 </html>
