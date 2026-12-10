@@ -4061,9 +4061,9 @@
       <div class="env-cover-inner">
         <h2 class="env-names">Jack <span class="amp">&amp;</span> Kylie</h2>
         <div class="rule-ornament env-rule" aria-hidden="true"></div>
-        <p class="env-zh">誠摯邀請您參與我們的家宴</p>
-        <p class="env-date">2027 年 4 月 17 日（週六）· 午餐</p><p class="note-zh">請於 2026 年 12 月 31 日前回覆，謝謝您。</p>
-        <p class="env-coverlines">新月梧桐三義店 · 苗栗三義</p>
+        <p class="env-zh"><span class="cover-invite">誠摯邀請您參與我們的家宴</span></p>
+        <p class="env-date"><span class="cover-date">2027 年 4 月 17 日（週六）・午餐</span></p><p class="note-zh"><span class="cover-deadline">請於 2026 年 12 月 31 日前回覆，謝謝您</span></p>
+        <p class="env-coverlines"><span class="cover-venue">新月梧桐三義店・苗栗三義</span></p>
         
         <div class="env-scene" aria-hidden="true">
           <div class="env-wiggle">
@@ -4249,14 +4249,9 @@
         </div>
 
           <!-- Schedule -->
-          <section class="block reveal-on-scroll" id="schedule">
-            <details class="card-luxe menu-fold schedule-fold">
-              <summary class="menu-summary schedule-summary">
-                <span>
-                  <span class="menu-title schedule-fold-title">當天流程</span>
-                  </span>
-                <span class="menu-hint"><span class="hint-closed">看流程</span><span class="hint-open">收起</span><svg class="menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5.5 8 10.5 13 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </summary>
+          <section class="block" id="schedule">
+            <div class="card-luxe menu-fold schedule-fold tab-panel">
+              
               <div class="menu-body schedule-body">
             <div class="schedule-cols">
                 <ol class="schedule">
@@ -4289,6 +4284,9 @@
                   <span class="node" aria-hidden="true"></span>
                   <div class="what">
                   <p class="zh">午宴</p>
+                  <div class="asides">
+                  <p class="aside"><span class="aside-zh">證婚後於餐廳室內用餐，席間有小活動，敬請期待。</span></p>
+                  </div>
                   </div>
                   </li>
                   <li>
@@ -4302,17 +4300,12 @@
                 </ol>
               </div>
               </div>
-            </details>
+            </div>
           </section>
 
             
           <details class="card-luxe menu-fold reveal-on-scroll" id="stroll">
-            <summary class="menu-summary">
-              <span>
-                <span class="menu-title">飯後散步</span>
-                </span>
-              <span class="menu-hint"><span class="hint-closed">看景點</span><span class="hint-open">收起</span><svg class="menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5.5 8 10.5 13 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </summary>
+            
             <div class="menu-body">
             <p class="share-lead">
               <span class="lead-zh">吃完飯歡迎在餐廳庭園裡走走、拍拍照，不用急著離開。餐廳附近也有幾個三義知名景點，順路去逛逛剛剛好。</span>
@@ -4328,24 +4321,19 @@
               <span class="lead-zh">四月中下旬正是油桐花季的開始，山邊步道有機會看到白色桐花，散步時不妨留意。</span>
             </p>
           </div>
-          </details>
+          </div>
 
             <!-- Banquet menu: collapsed by default — a guest taps to open
                  it. Dish details are held back for now; the fold says
                  the menu will be announced in February. -->
-            <details class="card-luxe menu-fold reveal-on-scroll" id="menu">
-              <summary class="menu-summary">
-                <span>
-                  <span class="menu-title">菜單</span>
-                  </span>
-                <span class="menu-hint"><span class="hint-closed">看菜色</span><span class="hint-open">收起</span><svg class="menu-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5.5 8 10.5 13 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </summary>
+            <div class="card-luxe menu-fold reveal-on-scroll tab-panel" id="menu">
+              
               <div class="menu-body">
                 <p class="menu-note">
                   菜單將於 2027 年 2 月公布
                 </p>
               </div>
-            </details>
+            </div>
           </div>
 
           <!-- Second photo + RSVP -->
@@ -5906,17 +5894,18 @@
         if(!row) return;
         var sections = row.querySelectorAll(':scope > section');
         var tabs = row.querySelectorAll('.fold-tab');
-        sections.forEach(function(sec){ sec.querySelectorAll('details').forEach(function(d){ d.removeAttribute('name'); d.addEventListener('toggle', function(e){ e.stopPropagation(); }, true); d.open = true; }); });
+        
         function show(idx){
-          setTimeout(function(){ var sec = sections[idx]; if(sec) sec.querySelectorAll('details').forEach(function(d){ d.open = true; }); }, 60);
+          
           sections.forEach(function(sec,i){ sec.classList.toggle('tab-visible', i===idx); });
           tabs.forEach(function(t){ var on = +t.dataset.tab===idx; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
         }
         tabs.forEach(function(t){ t.addEventListener('click', function(){ show(+t.dataset.tab); }); });
         show(0);
         // nav anchors to #menu open the menu tab
-        document.querySelectorAll('a[href="#menu"]').forEach(function(a){ a.addEventListener('click', function(){ show(2); }); });
-        document.querySelectorAll('a[href="#schedule"]').forEach(function(a){ a.addEventListener('click', function(){ show(0); }); });
+        function goTabs(idx){ show(idx); var h = document.querySelector('.folds-head'); if(h){ var y = h.getBoundingClientRect().top + window.pageYOffset - 70; window.scrollTo({top:y, behavior:'smooth'}); } }
+        document.querySelectorAll('a[href="#menu"]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); goTabs(2); }); });
+        document.querySelectorAll('a[href="#schedule"]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); goTabs(0); }); });
       })();
       </script>
 
@@ -5969,6 +5958,24 @@
       .music-toggle, #music-btn { bottom: 22px !important; }
       .hero img, .hero-photo img { object-position: center 18% !important; }
       .intro-photo img { object-position: center 12% !important; }
+      </style>
+
+      <style>
+      /* Tab panels as divs: hard display control */
+      .folds-row > section { display: none !important; }
+      .folds-row > section.tab-visible { display: block !important; grid-column: 1 / -1; }
+      .folds-row .tab-panel { display: block; }
+      .folds-head { scroll-margin-top: 70px; }
+      /* Stepper numerals match unit size */
+      .stepper output, .stepper .num, .stepper-value, output.stepper-value { font-size: calc(22px * var(--fs-scale)) !important; line-height: 1 !important; vertical-align: middle !important; }
+      </style>
+<style>.stepper .count { font-size: calc(20px * var(--fs-scale)) !important; font-weight: 700; }</style>
+      <style>
+      /* Cover text hierarchy */
+      .cover-invite { letter-spacing: 0.35em !important; font-size: calc(13px * var(--fs-scale)) !important; }
+      .cover-date { font-size: calc(17px * var(--fs-scale)) !important; font-weight: 600; letter-spacing: 0.08em; }
+      .cover-deadline { display: inline-block; background: #f3ead9; color: #8a6a35; padding: 5px 16px; border-radius: 999px; font-size: calc(13.5px * var(--fs-scale)) !important; font-weight: 700; }
+      .cover-venue { letter-spacing: 0.2em !important; font-size: calc(12.5px * var(--fs-scale)) !important; color: #8a7a63 !important; }
       </style>
 </body>
 </html>
