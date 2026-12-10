@@ -6223,7 +6223,7 @@
           schedBlock.parentNode.insertBefore(venueBlock, schedBlock);
         }
         // Renumber eyebrows by visual order
-        var labels = ['01 · DATE & VENUE','02 · SCHEDULE & MORE','03 · RSVP','04 · CONTACT','05 · PHOTOS'];
+        var labels = ['02 · DATE & VENUE','01 · SCHEDULE & MORE','03 · RSVP','04 · CONTACT','05 · PHOTOS'];
         var map = { 'DATE': labels[0], 'SCHEDULE': labels[1], 'RSVP': labels[2], 'CONTACT': labels[3], 'PHOTOS': labels[4] };
         document.querySelectorAll('.eyebrow').forEach(function(e){
           var t = e.textContent;
@@ -6319,5 +6319,15 @@
         }, 300);
       })();
       </script>
+
+      <style>
+      /* True full-bleed hero photo */
+      .hero, .fh-photo { width: 100vw !important; max-width: 100vw !important; }
+      .hero { position: relative !important; left: 50% !important; transform: translateX(-50%) !important; padding-left: 0 !important; padding-right: 0 !important; }
+      .fh-photo { position: absolute !important; inset: 0 !important; height: 100% !important; }
+      .fh-photo img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; }
+      .hero .hero-inner, .hero .hero-content { position: relative !important; z-index: 2 !important; }
+      .ev-title, .timeline-title, .tl-title { font-family: "Noto Serif TC", serif !important; font-weight: 600 !important; }
+      </style>
 </body>
 </html>
