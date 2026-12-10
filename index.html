@@ -4409,7 +4409,7 @@
                   <input id="rsvp-line" type="text" placeholder="您的 LINE ID" autocomplete="off" />
                 </div>
                 <p class="hint">
-                  行前通知會用你留的管道聯絡您（email／簡訊／LINE，留哪個用哪個），活動前一週與前一天各通知一次。
+                  行前通知會用您留的管道聯絡您（email／簡訊／LINE，留哪個用哪個），活動前一週與前一天各通知一次。
                 </p>
                 </div>
 
@@ -6092,6 +6092,94 @@
       .spot-text .k { font-family: "Noto Serif TC", serif !important; font-size: calc(17px * var(--fs-scale)) !important; font-weight: 600 !important; color: #3e3226 !important; letter-spacing: 0.08em !important; display: block !important; margin-bottom: 4px !important; }
       .spot-text { line-height: 1.85 !important; }
       .share-lead .lead-zh { font-family: "Noto Serif TC", serif !important; }
+      </style>
+
+      <style>
+      /* Audit fixes */
+      section[id], .block[id] { scroll-margin-top: 92px !important; }
+      .vp-carousel img { -webkit-mask-image: linear-gradient(to bottom, black 93%, transparent 100%) !important; mask-image: linear-gradient(to bottom, black 93%, transparent 100%) !important; }
+      .hero-cta { display: inline-block; margin-top: 18px; background: #737D67; color: #fff; padding: 12px 34px; border-radius: 999px; font-family: "Noto Serif TC", serif; letter-spacing: 0.25em; text-decoration: none; font-size: calc(15px * var(--fs-scale)); }
+      .hero { position: relative; }
+      .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, rgba(40,30,20,0.25)); pointer-events: none; }
+      .details-grid p { padding-left: 5.2em; text-indent: -5.2em; }
+      .details-grid .dk { display: inline-block; width: 5.2em; }
+      .menu-body hr, .menu-fold hr { display: none !important; }
+      .menu-note { text-align: center; padding: 28px 0; }
+      .field-error { color: #b3543f; font-size: calc(13px * var(--fs-scale)); margin-top: 6px; display: none; }
+      .field-error.show { display: block; }
+      .privacy-note { text-align: center; color: #8a7a63; font-size: calc(12.5px * var(--fs-scale)); margin-top: 10px; }
+      label:has(> input[type="radio"]):hover { border-color: #A9B5A0 !important; background: transparent !important; }
+      .skip-anim, [class*="skip"] { }
+      iframe[src*="google.com/maps"], .map-embed iframe { height: 320px !important; }
+      </style>
+
+      <script>
+      (function(){
+        // Hero CTA
+        var hero = document.querySelector('.hero');
+        if (hero && !hero.querySelector('.hero-cta')) {
+          var a = document.createElement('a');
+          a.className = 'hero-cta'; a.href = '#rsvp'; a.textContent = '敬請回覆';
+          var dateEl = hero.querySelector('.hero-date, .date-line, p');
+          (dateEl ? dateEl.parentNode : hero).appendChild(a);
+        }
+        // Scrollspy fix: default home, track tabs
+        var navLinks = document.querySelectorAll('.quick-nav a');
+        function setActive(href){ navLinks.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === href); }); }
+        setActive('#top');
+        document.querySelectorAll('.fold-tab').forEach(function(t){
+          t.addEventListener('click', function(){ setActive(t.dataset.tab === '2' ? '#menu' : '#schedule'); });
+        });
+        // Carousel wrap-around
+        var dots = document.querySelectorAll('.vp-dot');
+        var next = document.querySelector('.vp-next, [aria-label="下一張"]');
+        var prev = document.querySelector('.vp-prev, [aria-label="上一張"]');
+        function cur(){ var i=0; dots.forEach(function(d,j){ if(d.classList.contains('on')) i=j; }); return i; }
+        if (next) next.addEventListener('click', function(){ if (cur() === dots.length-1) setTimeout(function(){ dots[0].click(); }, 50); });
+        if (prev) prev.addEventListener('click', function(){ if (cur() === 0) setTimeout(function(){ dots[dots.length-1].click(); }, 50); });
+        // Stepper default 1
+        var count = document.getElementById('rsvp-count');
+        if (count && count.textContent.trim().startsWith('2')) count.textContent = '1 人';
+        // Decline hides pets
+        var pets = document.querySelector('[id*="pet"], .pet-field');
+        document.querySelectorAll('input[name*="attend"], input[name*="rsvp"]').forEach(function(r){
+          r.addEventListener('change', function(){
+            var declining = /不克|decline|no/i.test(r.value||'') || /不克出席/.test(r.closest('label')?.textContent||'');
+            if (pets) pets.style.display = declining ? 'none' : '';
+          });
+        });
+        // Copy feedback wording for placeholder email
+        document.querySelectorAll('button').forEach(function(b){
+          if (/123@gmail/.test(b.textContent)) b.addEventListener('click', function(){ setTimeout(function(){ if (/已複製/.test(b.textContent)) b.textContent = '已複製，可貼到 Dropbox ✓'; }, 30); });
+        });
+        // Privacy note under submit
+        var submit = document.querySelector('button[type="submit"], .submit-btn');
+        if (submit && !document.querySelector('.privacy-note')) {
+          var p = document.createElement('p'); p.className = 'privacy-note';
+          p.textContent = '您的回覆只會用於婚禮安排，不會分享給第三方。';
+          submit.parentNode.insertBefore(p, submit.nextSibling);
+        }
+        // Inline validation: mirror bottom error near focused field
+        var form = document.querySelector('form');
+        if (form) form.addEventListener('submit', function(){
+          setTimeout(function(){
+            var ae = document.activeElement;
+            var err = document.querySelector('.form-error, .error-msg, [role="alert"]');
+            if (ae && err && err.textContent.trim()) {
+              var holder = ae.closest('.field') || ae.parentNode;
+              var fe = holder.querySelector('.field-error');
+              if (!fe) { fe = document.createElement('p'); fe.className = 'field-error'; holder.appendChild(fe); }
+              fe.textContent = err.textContent.trim(); fe.classList.add('show');
+            }
+          }, 80);
+        }, true);
+      })();
+      </script>
+
+      <style>
+      /* Subtle paper texture */
+      body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.47 0 0 0 0 0.36 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E") !important; }
+      .card-luxe { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.47 0 0 0 0 0.36 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E") !important; }
       </style>
 </body>
 </html>
