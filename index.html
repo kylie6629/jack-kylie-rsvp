@@ -6022,5 +6022,30 @@
       .details-grid p { margin: 0; font-size: calc(14px * var(--fs-scale)); line-height: 1.7; }
       .details-grid .dk { color: #737D67; font-weight: 700; }
       </style>
+
+      <style>
+      /* Elegant Botanical UI system */
+      :root { --olive: #737D67; --sage-pale: #E6E2D5; --warm-brown: #8C7667; }
+      .wrap, main, .page { max-width: 1080px; margin-left: auto; margin-right: auto; }
+      /* Cards: subtle border, gentle radius, minimal shadow */
+      .card-luxe { border: 1px solid #E6E2D5 !important; border-radius: 16px !important; box-shadow: 0 2px 10px rgba(62,50,38,0.05) !important; }
+      /* Primary CTA olive pill */
+      .submit-btn, button[type="submit"], .hero-rsvp-btn { background: #737D67 !important; color: #fff !important; border-radius: 999px !important; border: 1px solid #737D67 !important; transition: background .25s ease, transform .15s ease; }
+      .submit-btn:hover, button[type="submit"]:hover, .hero-rsvp-btn:hover { background: #5f6a54 !important; }
+      .submit-btn:active, button[type="submit"]:active { transform: scale(0.98); }
+      /* Secondary buttons outline */
+      .fold-tab { border: 1px solid #A9B5A0 !important; background: transparent !important; color: #5f6a54 !important; border-radius: 999px !important; transition: all .25s ease; }
+      .fold-tab:hover { background: #E6E2D5 !important; }
+      .fold-tab.is-active { background: #737D67 !important; color: #fff !important; border-color: #737D67 !important; }
+      /* Timeline numerals prominent */
+      .schedule .time { font-family: "Cormorant Garamond", serif !important; font-size: calc(24px * var(--fs-scale)) !important; font-weight: 600 !important; color: #737D67 !important; }
+      /* RSVP selection states */
+      .radio-card input:checked + span, label:has(> input[type="radio"]:checked), label:has(> input[type="checkbox"]:checked) { background: #E6E2D5 !important; border: 1.5px solid #737D67 !important; }
+      input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2px solid #A9B5A0; outline-offset: 2px; }
+      /* Mobile body size */
+      @media (max-width: 640px) { body { font-size: 16px; } }
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+      </style>
 </body>
 </html>
