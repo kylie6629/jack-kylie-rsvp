@@ -730,6 +730,18 @@
         line-height: 1.6;
       }
       .venue-warn { font-weight: 600; color: var(--terra); }
+      .venue-map-embed {
+        margin-top: 18px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .venue-map-embed iframe {
+        display: block;
+        width: 100%;
+        height: 300px;
+        border: 0;
+      }
       .venue-map-links {
         display: flex;
         flex-wrap: wrap;
@@ -3952,13 +3964,37 @@
                   <p class="venue-block-note">苗栗縣三義鄉勝興村 9 鄰勝興 1-3 號</p>
                 </div>
               </div>
-              <div class="card-luxe venue-info venue-pending reveal-on-scroll" id="transport">
+              <div class="card-luxe venue-info reveal-on-scroll" id="transport">
                 <p class="detail-label">交通資訊</p>
-                <p class="venue-pending-fare">當天不另安排接駁車，敬請自行前往。<br>開車：國道一號三義交流道（150K）下，沿台13線／苗51線約 6 分鐘抵達，餐廳備有停車場。<br>火車：三義車站下車，轉乘計程車約 2.9 公里、6 分鐘抵達；車站往返餐廳車資由我們補助，來回固定 NT$300，請於回覆表提前告知，我們會事先備好。<br>需要協助：如需共乘，請於回覆表勾選「需要共乘／接送」並註明上車地點，我們將盡量媒合順路親友；惟無法保證，敬請見諒。</p>
-                <div style="margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid rgba(160,130,80,.35)">
-                  <iframe title="新月梧桐三義店地圖" src="https://www.google.com/maps?q=%E6%96%B0%E6%9C%88%E6%A2%A7%E6%A1%90%E4%B8%89%E7%BE%A9%E5%BA%97&output=embed" width="100%" height="300" style="border:0;display:block" loading="lazy" allowfullscreen></iframe>
+                <div class="venue-simple">
+                  <div class="venue-leg">
+                    <p class="k">自行前往</p>
+                    <p class="zh">當天不另安排接駁車，敬請自行前往。</p>
+                  </div>
+                  <div class="venue-leg venue-leg--card venue-leg--drive">
+                    <p class="k">開車</p>
+                    <p class="zh">國道一號三義交流道（150K）下，沿台13線／苗51線約 6 分鐘抵達。餐廳備有停車場。</p>
+                  </div>
+                  <div class="venue-leg venue-leg--card venue-leg--train">
+                    <p class="k">火車</p>
+                    <p class="zh">三義車站下車，轉乘計程車約 2.9 公里、6 分鐘抵達。</p>
+                  </div>
+                  <div class="venue-leg fare">
+                    <p class="k">車資補助</p>
+                    <p class="zh">車站往返餐廳車資由我們補助，來回固定 NT$300。請於回覆表提前告知，我們會事先備好。</p>
+                  </div>
+                  <div class="venue-leg">
+                    <p class="k">需要協助</p>
+                    <p class="zh">如需共乘，請於回覆表勾選「需要共乘／接送」並註明上車地點，我們將盡量媒合順路親友；惟無法保證，敬請見諒。</p>
+                  </div>
                 </div>
-                <p style="margin-top:10px;text-align:center"><a href="https://www.google.com/maps/dir/?api=1&destination=%E6%96%B0%E6%9C%88%E6%A2%A7%E6%A1%90%E4%B8%89%E7%BE%A9%E5%BA%97" target="_blank" rel="noopener">開啟 Google 地圖導航 ↗</a></p>
+                <div class="venue-map-embed">
+                  <iframe title="新月梧桐三義店地圖" src="https://www.google.com/maps?q=%E6%96%B0%E6%9C%88%E6%A2%A7%E6%A1%90%E4%B8%89%E7%BE%A9%E5%BA%97&output=embed" loading="lazy" allowfullscreen></iframe>
+                </div>
+                <div class="venue-map-links">
+                  <a href="https://www.google.com/maps/dir/?api=1&destination=%E6%96%B0%E6%9C%88%E6%A2%A7%E6%A1%90%E4%B8%89%E7%BE%A9%E5%BA%97" target="_blank" rel="noopener">Google 地圖導航 ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E6%9C%88%E6%A2%A7%E6%A1%90%E4%B8%89%E7%BE%A9%E5%BA%97" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a>
+                </div>
               </div>
             </div>
 
