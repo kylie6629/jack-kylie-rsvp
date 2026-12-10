@@ -6498,5 +6498,32 @@
         section#top.hero .fh-mono, section#top.hero .hero-eyebrow { color: #737D67 !important; text-align: left !important; }
       }
       </style>
+
+      <script>
+      (function(){
+        function splitHero(){
+          if (window.innerWidth < 900) return;
+          var hero = document.querySelector('section#top.hero');
+          var center = hero && hero.querySelector('.fh-center');
+          if (!hero || !center || hero.dataset.splitDone) return;
+          hero.dataset.splitDone = '1';
+          var col = document.createElement('div');
+          col.setAttribute('style','position:absolute;top:50%;left:6vw;transform:translateY(-50%);width:40vw;z-index:5;text-align:left;');
+          hero.appendChild(col);
+          col.appendChild(center);
+          center.setAttribute('style','position:static;transform:none;width:auto;text-align:left;align-items:flex-start;opacity:1;');
+          var title = center.querySelector('.fh-title');
+          if (title) title.setAttribute('style','color:#3e3226;text-align:left;font-size:clamp(2.8rem,4.6vw,4.4rem);');
+          var date = center.querySelector('.fh-date');
+          if (date) date.setAttribute('style','color:#6b5a4a;text-align:left;');
+          center.querySelectorAll('a,button').forEach(function(b){
+            if ((b.textContent||'').indexOf('敬請回覆') > -1) b.setAttribute('style','background:#a87f45;color:#fff8ec;border:none;');
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', splitHero);
+        else splitHero();
+        setTimeout(splitHero, 600);
+      })();
+      </script>
 </body>
 </html>
