@@ -4679,7 +4679,13 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <p class="qr-card-tip">上傳照片時 Dropbox 會問 email（只是上傳用，不會寄信給您）：有自己的 email 就填自己的；沒有的話，<span class="mail-chip" id="mail-chip" role="button" tabindex="0" aria-label="複製電郵 123@gmail.com"><span id="mail-chip-label">複製 123@gmail.com</span></span>填這個也可以，名字記得寫自己的</p>
+                <div class="qr-tip">
+                  <p class="qr-tip-main">上傳時 Dropbox 會問 email</p>
+                  <p class="qr-tip-sub">只是上傳用，不會寄信給您</p>
+                  <p class="qr-tip-sub">有自己的 email 就填自己的；沒有的話可用這個：</p>
+                  <p class="qr-tip-chip"><span class="mail-chip" id="mail-chip" role="button" tabindex="0" aria-label="複製電郵 123@gmail.com"><span id="mail-chip-label">複製 123@gmail.com</span></span></p>
+                  <p class="qr-tip-sub">名字記得寫自己的</p>
+                </div>
               </a>
               <a class="qr-card" href="https://www.dropbox.com/scl/fo/1id0w83ghzju1tr31q1yd/AMgOLkB09Tj78lxJs3fo7j8?rlkey=roookttuey5fnha5juk2e0127&amp;st=tya27ck0&amp;dl=0" target="_blank" rel="noopener">
                 <p class="qr-card-title">看即時相簿</p>
@@ -5943,5 +5949,11 @@
         if(btn) wire(btn);
       })();
       </script>
-</body>
+<style>
+      /* Dropbox tip typography */
+      .qr-tip { text-align: center; margin-top: 10px; }
+      .qr-tip-main { font-size: calc(15px * var(--fs-scale)); font-weight: 700; color: var(--text); margin: 0 0 4px; }
+      .qr-tip-sub { font-size: calc(12.5px * var(--fs-scale)); color: #8a7a63; margin: 2px 0; line-height: 1.6; }
+      .qr-tip-chip { margin: 8px 0; }
+</style></body>
 </html>
