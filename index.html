@@ -7253,5 +7253,20 @@
         setTimeout(clean, 1200); setTimeout(clean, 3200); setTimeout(clean, 5600); setTimeout(clean, 7800);
       })();
       </script>
+
+      <script>
+      (function(){
+        function dedupe(){
+          var seen = {};
+          document.querySelectorAll('.fh-card p, .fh-card div, .fh-card span').forEach(function(el){
+            var t = (el.textContent||'').trim();
+            if (t === '我們特地飛回台灣，想與最親愛的家人們分享這份喜悅。' || t === '我們特地飛回台灣，想和最親愛的家人們一起分享這份喜悅。') {
+              if (seen[t]) el.remove(); else seen[t] = 1;
+            }
+          });
+        }
+        setTimeout(dedupe, 500); setTimeout(dedupe, 1500); setTimeout(dedupe, 3000);
+      })();
+      </script>
 </body>
 </html>
