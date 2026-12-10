@@ -6201,5 +6201,14 @@
         }
       });
       </script>
+
+      <style>
+      /* Section separation: alternating tints + ornament dividers */
+      .block:nth-of-type(even) { background: rgba(169,181,160,0.10) !important; border-radius: 24px; }
+      .block { padding-top: 8px; }
+      .eyebrow { display: flex !important; align-items: center; gap: 14px; }
+      .eyebrow::before, .eyebrow::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, transparent, #C9BFA8); }
+      .eyebrow::after { background: linear-gradient(to left, transparent, #C9BFA8); }
+      </style>
 </body>
 </html>
