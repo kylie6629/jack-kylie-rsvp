@@ -135,6 +135,26 @@
         .top-nav { gap: 16px; font-size: calc(12px * var(--fs-scale)); }
         .quick-links { margin-left: 12px; margin-right: 12px; }
       }
+
+      /* Desktop nav: stronger presence */
+      .top-nav {
+        background: rgba(250,245,236,0.97);
+        box-shadow: 0 4px 18px rgba(62,50,38,0.08);
+      }
+      .top-nav a.nav-rsvp {
+        background: var(--gold);
+        color: #fff8ec;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+      @media (min-width: 641px) {
+        .top-nav { padding: 15px 12px; }
+        .top-nav a { font-size: calc(14px * var(--fs-scale)); }
+      }
+
+      .top-nav { flex-wrap: wrap; row-gap: 6px; }
+      @media (max-width: 640px) { .top-nav { gap: 12px; } }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -4034,10 +4054,13 @@
         
         <nav class="top-nav" aria-label="網站導覽">
           <a href="#top">首頁</a>
-          <a href="#schedule">流程</a>
-          <a href="#venue">地點</a>
+          <a href="#venue">場地</a>
           <a href="#transport">交通</a>
-          <a href="#rsvp" class="nav-rsvp">RSVP</a>
+          <a href="#schedule">當天流程</a>
+          <a href="#menu">菜單</a>
+          <a href="#rsvp" class="nav-rsvp">敬請回覆</a>
+          <a href="#contact">聯絡窗口</a>
+          <a href="#photos">照片上傳</a>
         </nav>
         <div class="quick-links" aria-label="快速連結">
           <a href="#schedule"><span class="ql-icon">▦</span>流程</a>
