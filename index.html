@@ -239,7 +239,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>Jack &amp; Kylie — The Family Luncheon</title>
+    <title>Jack <span class="amp">&amp;</span> Kylie — The Family Luncheon</title>
     
     
     
@@ -4037,7 +4037,7 @@
          interaction, so the piano starts with it. While the cover is
          up it locks the page behind it from scrolling. The 收起 pill
          right after it brings this sealed cover back at any time. -->
-    <div class="env-cover" id="env-cover" role="dialog" aria-modal="true" aria-label="Jack & Kylie 邀請函封面">
+    <div class="env-cover" id="env-cover" role="dialog" aria-modal="true" aria-label="Jack <span class="amp">&amp;</span> Kylie 邀請函封面">
       <!-- 跳過動畫：封面右上角的小按鈕，點一下直接跳過開封
            動畫、顯示邀請卡內容（見文末信封腳本的 skipOpen）。 -->
       <button type="button" class="env-skip-btn" id="env-skip" aria-label="跳過動畫，直接顯示邀請卡內容" title="跳過動畫">
@@ -4387,7 +4387,7 @@
 
             <form id="rsvp-form" class="card-luxe rsvp-form reveal-on-scroll" action="https://api.web3forms.com/submit" method="POST" novalidate>
               <input type="hidden" name="access_key" value="da1e815b-f289-48dc-9f83-fbad234b1b23" />
-              <input type="hidden" name="subject" value="Jack &amp; Kylie 家宴 RSVP 回覆" />
+              <input type="hidden" name="subject" value="Jack <span class="amp">&amp;</span> Kylie 家宴 RSVP 回覆" />
               <div class="form-group">
                 <h3 class="form-group-title">基本資料</h3>
                 <p class="group-note">
@@ -5052,7 +5052,7 @@
           if (messageInput.value.trim()) noteParts.push(messageInput.value.trim());
           var payload = {
             access_key: "da1e815b-f289-48dc-9f83-fbad234b1b23",
-            subject: "Jack & Kylie 家宴 RSVP 回覆",
+            subject: "Jack <span class="amp">&amp;</span> Kylie 家宴 RSVP 回覆",
             "姓名": nameInput.value.trim(),
             "是否出席": state.attending ? "出席" : "不克出席",
             "女方／男方親友": state.side === "bride" ? "女方親友" : "男方親友",
@@ -7301,7 +7301,7 @@
       <style>
       /* C ivory wax seal — envelope circle only (Kylie approved 2026-12-10) */
       .jk-seal--env, .env-seal.jk-seal--env {
-        background: url('seal-wax-gold.png') center / contain no-repeat !important;
+        background: url('seal-badge.png') center / contain no-repeat !important;
         border-radius: 0 !important; box-shadow: none !important; padding: 0 !important;
       }
       .jk-seal--env::before, .env-seal.jk-seal--env::before { display: none !important; content: none !important; }
@@ -7365,7 +7365,7 @@
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
       <style>
-      /* Jack & Kylie wordmark unified in script font (Kylie 2026-12-10): envelope, cover, nav brand, footer */
+      /* Jack <span class="amp">&amp;</span> Kylie wordmark unified in script font (Kylie 2026-12-10): envelope, cover, nav brand, footer */
       .fh-title, .env-names, .footer-names, .qn-brand, footer h2, .site-footer h2 { font-family:'Pinyon Script', cursive !important; font-weight:400 !important; letter-spacing:0.01em !important; }
       html body section#top.hero .fh-title { font-size:clamp(3.4rem,9vw,6rem) !important; }
       .env-names { font-size:clamp(2.4rem,7vw,3.4rem) !important; }
@@ -7897,7 +7897,7 @@
       <style>
       /* Seal C: minimal gold ring */
       .env-seal, .jk-seal--env {
-        background: url('seal-wax-gold.png') center / contain no-repeat !important;
+        background: url('seal-badge.png') center / contain no-repeat !important;
         filter: none !important; box-shadow: none !important; border: none !important; outline: none !important;
       }
       .jk-seal--env .jk-logo-img, .env-seal img { display: none !important; }
@@ -7907,8 +7907,8 @@
       <style>
       /* Seal C final override */
       .env-seal, .jk-seal--env, #env .env-seal, .envelope .env-seal {
-        background: url('seal-wax-gold.png') center / contain no-repeat !important;
-        background-image: url('seal-wax-gold.png') !important;
+        background: url('seal-badge.png') center / contain no-repeat !important;
+        background-image: url('seal-badge.png') !important;
         filter: none !important; box-shadow: none !important; border: none !important; outline: none !important;
       }
       </style>
@@ -7937,7 +7937,7 @@
         background-color: transparent !important; box-shadow: none !important; border: none !important;
       }
       .env-seal, .jk-seal--env {
-        background: url('seal-wax-gold.png') center / contain no-repeat !important;
+        background: url('seal-badge.png') center / contain no-repeat !important;
         background-color: transparent !important; border-radius: 0 !important;
       }
       </style>
@@ -7993,5 +7993,26 @@
       .fh-card, .card-luxe, .venue-leg, .qr-card { border: 1px solid #D8C9B2 !important; box-shadow: none !important; }
       .eyebrow, .section-eyebrow { font-family: 'Cormorant Garamond', serif !important; letter-spacing: 0.25em !important; text-transform: uppercase !important; color: #B08F5E !important; }
       </style>
-<style id="v6-selector-fix">html body *:not(#v6x):not(.env-seal):not(.jk-seal--env):not(.v6a):not(.v6b),html body *:not(#v6x):not(.env-seal):not(.jk-seal--env):not(.v6a):not(.v6b)::before,html body *:not(#v6x):not(.env-seal):not(.jk-seal--env):not(.v6a):not(.v6b)::after{border-radius:0!important}html body nav.quick-nav .qn-rsvp,html body .fold-tabs .fold-tab,html body section#top.hero .fh-card-photo,html body section#top.hero .fh-card-photo img{border-radius:0!important}html body .fh-title,html body .env-names,html body .footer-names,html body .qn-brand{font-family:'Pinyon Script',cursive!important}html body #schedule .schedule li{display:block!important;text-align:left!important}html body #schedule .schedule .what{text-align:left!important;margin:0!important}html body #schedule .schedule .time{color:#B08F5E!important;font-size:1.45rem!important;font-weight:700!important;text-align:left!important}html body #schedule .schedule .what-head{display:grid!important;grid-template-columns:6.8rem 1fr!important;column-gap:1rem!important;align-items:start!important;text-align:left!important;justify-content:start!important}html body #schedule .schedule .what-head .time{grid-column:1!important;grid-row:1/span 2!important;letter-spacing:.03em!important;margin:0!important;padding-top:.4rem!important}html body #schedule .schedule .what-head .zh{grid-column:2!important;grid-row:1!important;font-size:2rem!important;line-height:1.25!important;text-align:left!important;margin:0!important}html body #schedule .schedule .what-head .en{grid-column:2!important;grid-row:2!important;text-align:left!important;margin:0!important}html body #schedule .schedule .asides{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.55rem 1.1rem!important;margin-top:.6rem!important;text-align:left!important}html body #schedule .schedule .aside{text-align:left!important;margin:0!important}@media (max-width:640px){html body #schedule .schedule .what-head{grid-template-columns:5.2rem 1fr!important}html body #schedule .schedule .time{font-size:1.15rem!important}html body #schedule .schedule .what-head .zh{font-size:1.6rem!important}html body #schedule .schedule .asides{grid-template-columns:1fr!important}}</style></body>
+
+      <style>
+      /* V6: ampersand in Cormorant Italic */
+      .amp { font-family: 'Cormorant Garamond', serif !important; font-style: italic !important; }
+      /* Card pulled from envelope: mostly hidden behind envelope front */
+      .env-card, .envelope-card, .env-letter { transform: translateY(38%) !important; z-index: 1 !important; }
+      .env-front, .envelope-front, .env-body { z-index: 3 !important; position: relative !important; }
+      .env-flap, .envelope-flap { z-index: 4 !important; }
+      .env-seal, .jk-seal--env { z-index: 5 !important; }
+      </style>
+
+      <style>
+      /* V7 FINAL website rules */
+      .envelope, .env-body, .env-front { background: #F8F6F1 !important; background-image: none !important; border: 1px solid #D8C9B2 !important; }
+      .env-flap { background: #F1E6D4 !important; }
+      .env-seal, .jk-seal--env { background: url('seal-badge.png') center / contain no-repeat !important; }
+      body, p, li, td { font-size: 16px !important; }
+      input, select, textarea { border: 1px solid #D8C9B2 !important; border-radius: 0 !important; }
+      button, .btn { min-height: 48px !important; }
+      .qn-brand, .nav-brand { display: none !important; }
+      </style>
+</body>
 </html>
