@@ -4715,7 +4715,7 @@
             <div class="rule-ornament" aria-hidden="true"></div>
             <p class="footer-names">Jack <span class="amp">&amp;</span> Kylie</p>
             <p class="footer-line">期待與您相見</p>
-            <p class="footer-credit">Clair de Lune · Claude Debussy · Performed by Laurens Goedhart (2011) · Recording licensed under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons Attribution (CC BY 3.0)</a> · Composition in the public domain · via <a href="https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+            <p class="footer-credit">“The Key” by Josh Woodward · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY</a> · <a href="https://www.joshwoodward.com/song/TheKey" target="_blank" rel="noopener">joshwoodward.com</a></p>
           </footer>
         </div>
       </main>
@@ -4749,8 +4749,8 @@
       id="music-btn"
       class="music-btn"
       aria-pressed="false"
-      aria-label="播放背景鋼琴曲"
-      title="播放背景鋼琴曲"
+      aria-label="播放背景音樂"
+      title="播放背景音樂"
     >
       <svg class="icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9 18V6l10-2v11.5" />
@@ -5305,7 +5305,7 @@
           var playing = !audio.paused && !audio.ended;
           btn.classList.toggle("playing", playing);
           btn.setAttribute("aria-pressed", playing ? "true" : "false");
-          var label = playing ? "暫停背景鋼琴曲" : "播放背景鋼琴曲";
+          var label = playing ? "暫停背景音樂" : "播放背景音樂";
           btn.setAttribute("aria-label", label);
           btn.setAttribute("title", label);
         }
@@ -5339,6 +5339,11 @@
         }
         function tryAuto(e) {
           if (!autoArmed) return;
+          // Kylie 2026-12-10: BGM starts when the guest opens the envelope
+          // (seal / 點擊進入 / skip-into-site), not on any first interaction.
+          var tgt = e && e.target;
+          var opener = tgt && tgt.closest && tgt.closest("#env-open, #env-skip, .env-seal, .env-seal-wrap");
+          if (!opener) return;
           if (e && e.target && btn.contains(e.target)) return;
           // The envelope cover's sound-effect mute toggle is left to
           // its own handler too: tapping it to silence the opening
