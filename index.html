@@ -7737,5 +7737,19 @@
         #stroll p, .stroll-intro { text-wrap: pretty !important; line-break: strict !important; }
       }
       </style>
+
+      <style>
+      /* Photo B: overlapping card bottom edge, fully visible */
+      .fh-card { overflow: visible !important; }
+      .fh-card-photo {
+        position: relative !important; z-index: 3 !important;
+        width: 86% !important; margin: 18px auto -70px !important;
+        transform: rotate(1deg) !important;
+        background: #fff !important; padding: 10px 10px 34px !important;
+        box-shadow: 0 14px 30px rgba(90,70,50,0.28) !important;
+      }
+      .fh-card-photo img { width: 100% !important; height: auto !important; display: block !important; }
+      .fh-card-wrap, section#top.hero { padding-bottom: 96px !important; }
+      </style>
 </body>
 </html>
