@@ -1,34 +1,28 @@
-name: Mobile safeguards
+name: Inspect scrollspy
 on:
   push:
     paths:
       - '.github/workflows/v6-fix.yml'
   workflow_dispatch:
-permissions:
-  contents: write
 jobs:
-  patch:
+  inspect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Add mobile-only safeguards
+      - name: Print scrollspy script blocks
         run: |
           python3 - <<'PY'
-          import pathlib
-          p = pathlib.Path('index.html')
-          s = p.read_text(encoding='utf-8')
-          css = '<style id="mobile-fix">@media (max-width:640px){input,select,textarea{font-size:16px!important}.fold-tabs{flex-wrap:wrap!important}}</style>'
-          if 'mobile-fix' not in s:
-              s = s.replace('</body>', css + '</body>', 1)
-              p.write_text(s, encoding='utf-8')
-              print('mobile safeguards added')
-          else:
-              print('already present')
+          import re, pathlib
+          s = pathlib.Path('index.html').read_text(encoding='utf-8')
+          lines = s.splitlines()
+          toks = ['onScroll','bestTop','LINE','setInterval','singleActive','photo.style','function clean','function fix','addEventListener']
+          blocks = [(m.start(), m.end()) for m in re.finditer(r'<script[^>]*>.*?</script>', s, re.S)]
+          print('total script blocks:', len(blocks))
+          for bi,(a,b) in enumerate(blocks):
+              body = s[a:b]
+              if any(t in body for t in toks):
+                  start_line = s[:a].count('\n')+1
+                  print(f'=== BLOCK {bi} starts line {start_line} len {b-a} ===')
+                  for i,ln in enumerate(body.splitlines()):
+                      print(f'{start_line+i}: {ln[:220]}')
           PY
-      - name: Commit patch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git diff --cached --quiet || git commit -m "Mobile-only safeguards: 16px form inputs, wrapping schedule tabs"
-          git push
