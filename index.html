@@ -7460,5 +7460,23 @@
         setTimeout(fix,800); setInterval(singleActive,400);
       })();
       </script>
+
+      <script>
+      (function(){
+        function setActive(){
+          var links=document.querySelectorAll('nav.quick-nav .qn-links a, nav.quick-nav a[href^="#"]');
+          if(!links.length) return;
+          var target='#top';
+          if(window.scrollY>=200){
+            var ids=['top','schedule','menu','stroll','venue','transport','details','rsvp','contact','photos'];
+            var bestTop=-1e9;
+            ids.forEach(function(id){ var el=document.getElementById(id); if(!el) return; var t=el.getBoundingClientRect().top; if(t<=160 && t>bestTop){bestTop=t;target='#'+id;} });
+            if(target==='#details') target='#venue';
+          }
+          links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')===target); });
+        }
+        setInterval(setActive,350); setTimeout(setActive,600);
+      })();
+      </script>
 </body>
 </html>
