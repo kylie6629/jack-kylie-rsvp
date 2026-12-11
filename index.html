@@ -7933,5 +7933,10 @@ html body #transport .venue-simple { width:100% !important; max-width:none !impo
 html body #transport .venue-simple .venue-leg { border-bottom:1px solid #D8C9B2 !important; margin:0 !important; }
 @media (max-width:640px){ html body #transport .venue-simple { grid-template-columns:1fr !important; } }
 </style>
+<style id="sticky-rsvp-off">
+/* Mobile: the bottom 「敬請回覆 RSVP」 bar duplicated the menu button and covered content (Kylie 2026-12-10) */
+html body a.sticky-rsvp { display:none !important; }
+@media (max-width:640px){ html body { padding-bottom:0 !important; } }
+</style>
 <style id="mobile-fix">@media (max-width:640px){input,select,textarea{font-size:16px!important}.fold-tabs{flex-wrap:wrap!important}}</style></body>
 </html>
