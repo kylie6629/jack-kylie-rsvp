@@ -14,20 +14,23 @@ jobs:
       - name: Fix nav scrollspy flicker and mobile nav fit
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
           p = pathlib.Path('index.html')
           s = p.read_text(encoding='utf-8')
-          reps = [
-            ('setTimeout(fix,800); setInterval(singleActive,400);', ''),
-            ('setInterval(setActive,350);', ''),
-            ("setInterval(setActive,300); window.addEventListener('resize',setActive);", ''),
-            ("setInterval(clean,300); window.addEventListener('resize',clean);", ''),
+          print('--- setInterval lines before ---')
+          for ln in s.splitlines():
+              if 'setInterval' in ln or 'singleActive' in ln:
+                  print(repr(ln[:200]))
+          pats = [
+            r'setTimeout\(\s*fix\s*,\s*800\s*\);\s*setInterval\(\s*singleActive\s*,\s*400\s*\);',
+            r'setInterval\(\s*setActive\s*,\s*350\s*\);',
+            r"setInterval\(\s*setActive\s*,\s*300\s*\);\s*window\.addEventListener\(\s*['\"]resize['\"]\s*,\s*setActive\s*\);",
+            r"setInterval\(\s*clean\s*,\s*300\s*\);\s*window\.addEventListener\(\s*['\"]resize['\"]\s*,\s*clean\s*\);",
           ]
-          for a, b in reps:
-              n = s.count(a)
-              print('anchor count', n, 'for', a[:50])
-              assert n >= 1, 'missing anchor: ' + a
-              s = s.replace(a, b)
+          for pat in pats:
+              s, n = re.subn(pat, '', s)
+              print('regex count', n, 'for', pat[:60])
+              assert n >= 1, 'missing pattern: ' + pat
           inject = '''<style id="scrollspy-fix">
           nav.quick-nav a.active:not(.qn-rsvp),nav.quick-nav a[aria-current="true"]:not(.qn-rsvp){color:#3E2A20!important}
           nav.quick-nav a.active,nav.quick-nav a[aria-current="true"]{border-bottom-color:transparent!important}
