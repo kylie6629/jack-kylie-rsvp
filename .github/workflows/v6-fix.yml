@@ -14,18 +14,59 @@ jobs:
       - name: Patch index.html CSS selectors
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
           p = pathlib.Path('index.html')
           s = p.read_text(encoding='utf-8')
-          if 'v6-selector-fix' not in s:
-              css = """<style id="v6-selector-fix">html body *:not(#v6x):not(.env-seal):not(.jk-seal--env):not(.v6a):not(.v6b),html body *:not(#v6x):not(.env-seal):not(.jk-seal--env):not(.v6a):not(.v6b)::before,html body *:not(#v6x):not(.env-seal):not(.jk-seal--env):not(.v6a):not(.v6b)::after{border-radius:0!important}html body nav.quick-nav .qn-rsvp,html body .fold-tabs .fold-tab,html body section#top.hero .fh-card-photo,html body section#top.hero .fh-card-photo img{border-radius:0!important}html body .fh-title,html body .env-names,html body .footer-names,html body .qn-brand{font-family:'Pinyon Script',cursive!important}html body #schedule .schedule li{display:block!important;text-align:left!important}html body #schedule .schedule .what{text-align:left!important;margin:0!important}html body #schedule .schedule .time{color:#B08F5E!important;font-size:1.45rem!important;font-weight:700!important;text-align:left!important}html body #schedule .schedule .what-head{display:grid!important;grid-template-columns:6.8rem 1fr!important;column-gap:1rem!important;align-items:start!important;text-align:left!important;justify-content:start!important}html body #schedule .schedule .what-head .time{grid-column:1!important;grid-row:1/span 2!important;letter-spacing:.03em!important;margin:0!important;padding-top:.4rem!important}html body #schedule .schedule .what-head .zh{grid-column:2!important;grid-row:1!important;font-size:2rem!important;line-height:1.25!important;text-align:left!important;margin:0!important}html body #schedule .schedule .what-head .en{grid-column:2!important;grid-row:2!important;text-align:left!important;margin:0!important}html body #schedule .schedule .asides{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.55rem 1.1rem!important;margin-top:.6rem!important;text-align:left!important}html body #schedule .schedule .aside{text-align:left!important;margin:0!important}@media (max-width:640px){html body #schedule .schedule .what-head{grid-template-columns:5.2rem 1fr!important}html body #schedule .schedule .time{font-size:1.15rem!important}html body #schedule .schedule .what-head .zh{font-size:1.6rem!important}html body #schedule .schedule .asides{grid-template-columns:1fr!important}}</style>"""
+          reps = [
+            ('<title>Jack <span class="amp">&amp;</span> Kylie', '<title>Jack &amp; Kylie'),
+            ('aria-label="Jack <span class="amp">&amp;</span> Kylie 邀請函封面"', 'aria-label="Jack &amp; Kylie 邀請函封面"'),
+            ('value="Jack <span class="amp">&amp;</span> Kylie 家宴 RSVP 回覆"', 'value="Jack &amp; Kylie 家宴 RSVP 回覆"'),
+            ('subject: "Jack <span class="amp">&amp;</span> Kylie 家宴 RSVP 回覆"', 'subject: "Jack & Kylie 家宴 RSVP 回覆"'),
+          ]
+          for a, b in reps:
+              s = s.replace(a, b)
+          css = """<style id="v6-selector-fix">
+          html body *:not(.jk-seal):not(.env-seal){border-radius:0!important}
+          html body *:not(.jk-seal):not(.music-btn)::before,html body *:not(.jk-seal):not(.music-btn)::after{border-radius:0!important}
+          html body .fh-title,html body .env-names,html body .footer-names,html body .qn-brand{font-family:'Pinyon Script',cursive!important}
+          html body .amp{font-family:'Cormorant Garamond',serif!important;font-style:italic!important}
+          html body .env{border:1px solid #D9CFBB!important}
+          html body .env-back{position:absolute!important;inset:0!important;z-index:1!important;background:#F8F6F1!important;background-image:none!important}
+          html body .env-letter{position:absolute!important;left:5%!important;right:5%!important;top:-5%!important;height:92%!important;z-index:2!important}
+          html body .env-cover:not(.opening):not(.closing):not(.closing-open):not(.zooming) .env-letter{transform:translateY(0)!important}
+          html body .env-cover:hover:not(.opening):not(.closing-open):not(.zooming) .env-letter{transform:translateY(-8%)!important}
+          html body .env-cover.opening .env-letter{transform:translateY(-46%)!important}
+          html body .env-cover.closing-open .env-letter{transform:translateY(-46%)!important}
+          html body .env-cover.zooming .env-letter{transform:translateY(-54%) scale(2.15)!important}
+          html body .env-body{position:absolute!important;inset:0!important;z-index:3!important;background:#F8F6F1!important;background-image:none!important}
+          html body .env-flap{z-index:4;background:#F3ECDD!important;background-image:none!important}
+          html body .env-seal-wrap{z-index:6!important}
+          html body .jk-seal{background-image:url('seal-badge.png')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:transparent!important;border:none!important;border-radius:50%!important;box-shadow:none!important}
+          html body .jk-seal>span{display:none!important}
+          html body .fh-card-photo{transform:none!important;background:#fff!important;padding:14px!important;border:1px solid #E5DCC8!important}
+          html body .fh-card-photo img{transform:none!important;border-radius:0!important}
+          html body nav.quick-nav a[href="#schedule"],html body nav.quick-nav a[href="#menu"],html body nav.quick-nav a[href="#contact"],html body nav.quick-nav a[href="#schedule"]+.qn-sep,html body nav.quick-nav a[href="#menu"]+.qn-sep,html body nav.quick-nav a[href="#contact"]+.qn-sep{display:none!important}
+          html body .schedule .what-head{display:grid!important;grid-template-columns:6.8rem 1fr!important;column-gap:1rem!important;align-items:start!important;text-align:left!important}
+          html body .schedule .what-head .time{grid-column:1!important;grid-row:1/span 2!important;color:#B08F5E!important;font-size:1.45rem!important;font-weight:700!important}
+          html body .schedule .what-head .zh{grid-column:2!important;grid-row:1!important;font-size:2rem!important;text-align:left!important}
+          html body .schedule .what-head .en{grid-column:2!important;grid-row:2!important;text-align:left!important}
+          html body .schedule .asides{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1rem!important}
+          @media (max-width:640px){html body .schedule .asides{grid-template-columns:1fr!important}html body .schedule .what-head{grid-template-columns:5.2rem 1fr!important}html body .schedule .what-head .zh{font-size:1.5rem!important}html body .schedule .what-head .time{font-size:1.15rem!important}}
+          html body p,html body li,html body .aside-zh,html body .aside-en,html body label,html body td{font-size:max(16px,1em)!important}
+          html body input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=file]),html body select,html body textarea{border:1px solid #D9CFBB!important;border-radius:0!important;background:#fff!important;padding:.8rem 1rem!important;font-size:16px!important}
+          html body button:not(.music-btn):not(.to-top):not(.back-to-top):not(.vp-arrow),html body input[type=submit]{padding:.9rem 1.8rem!important;font-size:1rem!important}
+          </style>"""
+          if 'v6-selector-fix' in s:
+              s = re.sub(r'<style id="v6-selector-fix">.*?</style>', lambda m: css, s, count=1, flags=re.S)
+          else:
               s = s.replace('</body>', css + '</body>', 1)
-              p.write_text(s, encoding='utf-8')
+          p.write_text(s, encoding='utf-8')
+          print('patched ok')
           PY
       - name: Commit patch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git diff --cached --quiet || git commit -m "V6 selector fix: square corners and schedule layout"
+          git diff --cached --quiet || git commit -m "V6/V7 selector fix: envelope layering, seal badge, nav, schedule, photo"
           git push
