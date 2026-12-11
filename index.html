@@ -7876,11 +7876,11 @@ nav.quick-nav a:focus:not(:focus-visible) { outline:none !important; }
   }
   var ticking=false;
   function req(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; apply(); }); } }
-  window.addEventListener('scroll',req,{passive:true});
-  window.addEventListener('resize',req);
+  
+  
   document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('.fold-tab')) setTimeout(function(){ last=null; apply(); },0); });
   nav.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('a'); if(a) a.blur(); });
-  last=null; apply(); setTimeout(function(){ last=null; apply(); },700);
+  last=null; apply(); 
 })();
 </script>
 <style id="text-colors-v71">
@@ -7904,5 +7904,31 @@ html body section#top.hero .fh-card .fh-card-photo { margin-bottom:0 !important;
 html body section#top.hero { padding-bottom:0 !important; }
 html body section#top.hero .fh-card-wrap { padding-bottom:56px !important; }
 </style>
-<style id="mobile-fix">@media (max-width:640px){input,select,textarea{font-size:16px!important}.fold-tabs{flex-wrap:wrap!important}}</style></body>
+<style id="mobile-fix">@media (max-width:640px){input,select,textarea{font-size:16px!important}.fold-tabs{flex-wrap:wrap!important}}</style><script id="spy-fix-v4">
+(function(){
+  var IDS=['schedule','venue','rsvp','contact','photos'];
+  function links(){ return Array.prototype.slice.call(document.querySelectorAll('nav.quick-nav a[href^="#"]')); }
+  function pick(){
+    var doc=document.documentElement;
+    var maxY=doc.scrollHeight-window.innerHeight;
+    if(maxY>0 && window.scrollY>=maxY-4) return '#photos';
+    var probe=160, best=null, bestTop=-1e9;
+    IDS.forEach(function(id){ var el=document.getElementById(id); if(!el) return; var t=el.getBoundingClientRect().top; if(t<=probe && t>bestTop){ bestTop=t; best='#'+id; } });
+    return best;
+  }
+  function paint(){
+    var target=pick();
+    links().forEach(function(a){ var href=a.getAttribute('href'); var on=href===target; if(href==='#rsvp'){ a.classList.remove('active'); } else { a.classList.toggle('active',on); } if(on){ a.setAttribute('aria-current','true'); } else { a.removeAttribute('aria-current'); } });
+  }
+  var ticking=false;
+  function req2(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; paint(); }); } }
+  window.addEventListener('scroll',req2,{passive:true});
+  window.addEventListener('resize',req2);
+  document.addEventListener('click',function(){ setTimeout(paint,60); setTimeout(paint,350); setTimeout(paint,850); });
+  setInterval(paint,300);
+  if(location.hash==='#menu'){ var t=document.querySelector('.fold-tab[data-tab="2"]'); if(t) t.click(); }
+  paint();
+})();
+</script>
+</body>
 </html>
