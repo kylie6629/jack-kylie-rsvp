@@ -7310,5 +7310,45 @@
       @media (min-width: 900px) { section#top.hero { min-height: 78vh !important; } }
       section#top.hero .fh-center { padding-bottom: 130px !important; }
       </style>
+
+      <style>
+      /* Magazine-cover homepage — Kylie chose the new plan 2026-12-10 (supersedes full-bleed + B height) */
+      section#top.hero { background:#F8F6F1 !important; min-height:auto !important; overflow:hidden !important; padding:118px 0 56px !important; }
+      section#top.hero .fh-photo { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; z-index:0 !important; }
+      section#top.hero .fh-photo > img { position:absolute !important; top:0 !important; left:0 !important; width:min(46vw,520px) !important; height:min(38vh,360px) !important; object-fit:cover !important; object-position:center !important;
+        -webkit-mask-image:radial-gradient(ellipse 90% 90% at 0% 0%, #000 52%, transparent 76%) !important; mask-image:radial-gradient(ellipse 90% 90% at 0% 0%, #000 52%, transparent 76%) !important; }
+      section#top.hero .fh-photo img.mag-corner-br { top:auto !important; left:auto !important; bottom:0 !important; right:0 !important; transform:scale(-1,-1) !important;
+        -webkit-mask-image:radial-gradient(ellipse 90% 90% at 0% 0%, #000 52%, transparent 76%) !important; mask-image:radial-gradient(ellipse 90% 90% at 0% 0%, #000 52%, transparent 76%) !important; }
+      section#top.hero .fh-shade { display:none !important; }
+      section#top.hero .fh-center { position:relative !important; inset:auto !important; z-index:3 !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:flex-start !important; text-align:center !important; padding:9vh 5vw 8px !important; }
+      .mag-eyebrow { font-family:"Cormorant Garamond",serif !important; letter-spacing:0.42em !important; text-indent:0.42em; color:#B08F5E !important; font-size:0.95rem !important; margin-bottom:18px !important; }
+      section#top.hero .fh-title { color:#3E2A20 !important; font-size:clamp(3.2rem,9vw,6.2rem) !important; line-height:1.05 !important; }
+      section#top.hero .fh-title .amp { color:#B08F5E !important; }
+      section#top.hero .fh-date { color:#3E2A20 !important; font-size:clamp(1.15rem,3vw,1.5rem) !important; margin-top:18px !important; }
+      .mag-venue { color:#7A6658 !important; margin-top:14px !important; font-size:1.05rem !important; letter-spacing:0.08em; }
+      .mag-venue-en { color:#B08F5E !important; font-family:"Cormorant Garamond",serif !important; letter-spacing:0.3em !important; text-indent:0.3em; font-size:0.85rem !important; margin-top:6px !important; }
+      .mag-rsvp { margin-top:30px !important; background:#B08F5E !important; color:#fff !important; padding:13px 44px !important; border-radius:8px !important; text-decoration:none !important; font-size:1.05rem !important; letter-spacing:0.18em; text-indent:0.18em; box-shadow:0 10px 24px -10px rgba(122,92,52,0.55) !important; }
+      section#top.hero .fh-card-wrap { position:relative !important; z-index:3 !important; margin-top:64px !important; }
+      @media (max-width:640px){ section#top.hero{padding-top:96px !important;} section#top.hero .fh-photo > img{width:62vw !important; height:30vh !important;} }
+      </style>
+      <script>
+      (function(){
+        function mag(){
+          var hero=document.querySelector('section#top.hero'); if(!hero) return;
+          var photo=hero.querySelector('.fh-photo'); var center=hero.querySelector('.fh-center'); if(!photo||!center) return;
+          var img=photo.querySelector('img');
+          if(img && !photo.querySelector('.mag-corner-br')){ var c=img.cloneNode(); c.className='mag-corner-br'; c.alt=''; c.setAttribute('aria-hidden','true'); photo.appendChild(c); }
+          if(!center.querySelector('.mag-eyebrow')){ var e=document.createElement('div'); e.className='mag-eyebrow'; e.textContent='WEDDING INVITATION'; center.insertBefore(e, center.firstChild); }
+          var date=center.querySelector('.fh-date');
+          if(date && !center.querySelector('.mag-venue')){
+            var v=document.createElement('div'); v.className='mag-venue'; v.textContent='新月梧桐三義店'; date.after(v);
+            var ve=document.createElement('div'); ve.className='mag-venue-en'; ve.textContent='SANYI · MIAOLI · TAIWAN'; v.after(ve);
+            var b=document.createElement('a'); b.className='mag-rsvp'; b.href='#rsvp'; b.textContent='敬請回覆'; ve.after(b);
+          }
+        }
+        if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mag); else mag();
+        setTimeout(mag,700); setTimeout(mag,1800);
+      })();
+      </script>
 </body>
 </html>
