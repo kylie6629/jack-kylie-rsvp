@@ -7953,5 +7953,21 @@ html body nav.quick-nav, html body nav.quick-nav .qn-links { justify-content:cen
 html body nav.quick-nav .qn-links { flex:0 1 auto !important; margin-left:auto !important; margin-right:auto !important; }
 </style>
 <style id="seal-border-off">html body .env-seal-wrap .env-seal{border:none!important}</style>
-<style id="mobile-fix">@media (max-width:640px){input,select,textarea{font-size:16px!important}.fold-tabs{flex-wrap:wrap!important}}</style></body>
+<style id="mobile-fix">@media (max-width:640px){input,select,textarea{font-size:16px!important}.fold-tabs{flex-wrap:wrap!important}}</style><script id="bgm-start-chorus">
+// Kylie 2026-12-11: the first play starts at the chorus (0:29) with a short fade-in;
+// later loops play the whole song from the top.
+(function(){
+  var a=document.getElementById('bgm'); if(!a) return;
+  var START=29, done=false;
+  function seek(){ try{ if(a.currentTime<START) a.currentTime=START; }catch(e){} }
+  if(a.readyState>=1) seek(); else a.addEventListener('loadedmetadata', function(){ if(!done) seek(); }, {once:true});
+  a.addEventListener('play', function(){
+    if(done) return; done=true;
+    if(a.currentTime<1) seek();
+    var target=a.volume||0.5, t0=performance.now(); a.volume=0;
+    (function step(now){ var k=Math.min(1,(now-t0)/1500); a.volume=target*k; if(k<1) requestAnimationFrame(step); })(t0);
+  });
+})();
+</script>
+</body>
 </html>
