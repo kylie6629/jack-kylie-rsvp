@@ -4352,7 +4352,7 @@
                 <p><span class="dk">素食</span>　請在回覆表單填寫素食人數，我們會事先安排。</p>
                 <p><span class="dk">寵物</span>　歡迎帶毛孩一起來，請在表單註明。</p>
                 <p><span class="dk">菜單</span>　菜單將於 2027 年 2 月公布。</p>
-                <p><span class="dk">照片</span>　當天拍的照片歡迎上傳到我們的<span class="nb">相簿</span>，往下捲就有上傳入口。</p>
+                <p><span class="dk">照片</span>　當天拍的照片歡迎上傳到我們的相簿，往下捲就有上傳入口。</p>
                 <p><span class="dk">停車</span>　餐廳停車資訊待確認，確認後會再更新。</p>
                 <p><span class="dk">當日聯絡</span>　當天有事請聯絡聯絡窗口（往下捲有資訊）。</p>
               </div>
@@ -7363,10 +7363,10 @@
       </script>
 
       <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
       <style>
       /* Jack & Kylie wordmark unified in script font (Kylie 2026-12-10): envelope, cover, nav brand, footer */
-      .fh-title, .env-names, .footer-names, .qn-brand, footer h2, .site-footer h2 { font-family:'Great Vibes', cursive !important; font-weight:400 !important; letter-spacing:0.01em !important; }
+      .fh-title, .env-names, .footer-names, .qn-brand, footer h2, .site-footer h2 { font-family:'Pinyon Script', cursive !important; font-weight:400 !important; letter-spacing:0.01em !important; }
       html body section#top.hero .fh-title { font-size:clamp(3.4rem,9vw,6rem) !important; }
       .env-names { font-size:clamp(2.4rem,7vw,3.4rem) !important; }
       .footer-names, footer h2, .site-footer h2 { font-size:2.7rem !important; }
@@ -7443,8 +7443,8 @@
 
       <style>
       /* Final fixes 2026-12-10: script wordmark nav+footer, transport text width, single nav underline */
-      nav.quick-nav a.qn-brand, .quick-nav .qn-brand { font-family:"Great Vibes",cursive !important; font-size:1.7rem !important; font-weight:400 !important; }
-      footer .footer-names, .site-footer .footer-names, p.footer-names { font-family:"Great Vibes",cursive !important; font-size:2.9rem !important; font-weight:400 !important; }
+      nav.quick-nav a.qn-brand, .quick-nav .qn-brand { font-family:"Pinyon Script",cursive !important; font-size:1.7rem !important; font-weight:400 !important; }
+      footer .footer-names, .site-footer .footer-names, p.footer-names { font-family:"Pinyon Script",cursive !important; font-size:2.9rem !important; font-weight:400 !important; }
       #transport .venue-leg { display:block !important; }
       #transport .venue-leg .zh, #transport .venue-leg .k { max-width:none !important; width:auto !important; }
       .tp-link { display:block !important; margin-top:12px !important; }
@@ -7452,8 +7452,8 @@
       <script>
       (function(){
         function fix(){
-          var b=document.querySelector('.qn-brand'); if(b){ b.style.setProperty('font-family','"Great Vibes",cursive','important'); }
-          var f=document.querySelector('.footer-names'); if(f){ f.style.setProperty('font-family','"Great Vibes",cursive','important'); }
+          var b=document.querySelector('.qn-brand'); if(b){ b.style.setProperty('font-family','"Pinyon Script",cursive','important'); }
+          var f=document.querySelector('.footer-names'); if(f){ f.style.setProperty('font-family','"Pinyon Script",cursive','important'); }
         }
         function singleActive(){
           var act=document.querySelectorAll('nav.quick-nav a.active'); if(act.length<=1) return;
@@ -7493,7 +7493,7 @@
       }
       .eyebrow, .fh-title, .env-names, .qn-brand, .footer-names { font-family:inherit; }
       .eyebrow { font-family:"Cormorant Garamond",serif !important; }
-      .fh-title, .env-names, .qn-brand, .footer-names { font-family:"Great Vibes",cursive !important; }
+      .fh-title, .env-names, .qn-brand, .footer-names { font-family:"Pinyon Script",cursive !important; }
       </style>
 
       <script>
@@ -7940,6 +7940,58 @@
         background: url('seal-wax-gold.png') center / contain no-repeat !important;
         background-color: transparent !important; border-radius: 0 !important;
       }
+      </style>
+
+      <style>
+      /* Invitation text: one font, centered */
+      .fh-card p, .fh-card .inv-line, .invitation-card p, .card-luxe p {
+        font-family: 'Noto Serif TC', serif !important;
+        font-weight: 400 !important;
+        text-align: center !important;
+        color: #3E2A20 !important;
+        letter-spacing: 0.04em !important;
+      }
+      .fh-card, .invitation-card { text-align: center !important; }
+      </style>
+
+      <style>
+      /* Reduce blank space under photo */
+      .fh-card-photo { margin-bottom: -40px !important; }
+      .fh-card { margin-bottom: 24px !important; }
+      section#top, .hero { padding-bottom: 24px !important; margin-bottom: 0 !important; }
+      .hero + section, section#top + section { padding-top: 32px !important; }
+      </style>
+
+      <style>
+      /* Details: unify body font */
+      #details p, #details .dk, #details .details-grid p, .detail-row, .detail-label, .detail-value {
+        font-family: 'Noto Serif TC', serif !important;
+        font-size: 16px !important; font-weight: 400 !important;
+        color: #3E2A20 !important; letter-spacing: 0.03em !important;
+      }
+      #details .dk, .detail-label { color: #7A6658 !important; }
+      </style>
+
+      <style>
+      /* Schedule layout: time left, title big, detail two-column */
+      .tl-item, .timeline-item { display: grid !important; grid-template-columns: 90px 24px 1fr !important; column-gap: 12px !important; }
+      .tl-time, .timeline-time { color: #B08F5E !important; font-family: 'Noto Serif TC', serif !important; font-size: 20px !important; text-align: right !important; }
+      .tl-title, .timeline-title { font-size: 24px !important; font-weight: 600 !important; color: #3E2A20 !important; }
+      .tl-body p, .timeline-body p { color: #7A6658 !important; font-size: 15px !important; line-height: 1.8 !important; }
+      .tl-detail, .tl-row { display: grid !important; grid-template-columns: 90px 1fr !important; column-gap: 12px !important; }
+      .tl-detail b, .tl-row b, .tl-label { color: #B08F5E !important; font-weight: 500 !important; }
+      @media (max-width: 640px) { .tl-item, .timeline-item { grid-template-columns: 64px 20px 1fr !important; } .tl-time { font-size: 17px !important; } }
+      </style>
+
+      <style>
+      /* V6 spec alignment */
+      * { border-radius: 0 !important; }
+      .env-seal, .jk-seal--env { border-radius: 50% !important; }
+      .fh-title, .env-names, .footer-names, .script-name { font-family: 'Pinyon Script', cursive !important; }
+      .envelope, .env-body { background-image: none !important; }
+      body { background-color: #F8F6F1 !important; }
+      .fh-card, .card-luxe, .venue-leg, .qr-card { border: 1px solid #D8C9B2 !important; box-shadow: none !important; }
+      .eyebrow, .section-eyebrow { font-family: 'Cormorant Garamond', serif !important; letter-spacing: 0.25em !important; text-transform: uppercase !important; color: #B08F5E !important; }
       </style>
 </body>
 </html>
