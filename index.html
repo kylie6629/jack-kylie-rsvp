@@ -7301,7 +7301,7 @@
       <style>
       /* C ivory wax seal — envelope circle only (Kylie approved 2026-12-10) */
       .jk-seal--env, .env-seal.jk-seal--env {
-        background: url('wax-seal-ivory.png') center / contain no-repeat !important;
+        background: url('seal-minimal.png') center / contain no-repeat !important;
         border-radius: 0 !important; box-shadow: none !important; padding: 0 !important;
       }
       .jk-seal--env::before, .env-seal.jk-seal--env::before { display: none !important; content: none !important; }
@@ -7902,6 +7902,15 @@
       }
       .jk-seal--env .jk-logo-img, .env-seal img { display: none !important; }
       .env-seal::before, .env-seal::after { content: none !important; border: none !important; }
+      </style>
+
+      <style>
+      /* Seal C final override */
+      .env-seal, .jk-seal--env, #env .env-seal, .envelope .env-seal {
+        background: url('seal-minimal.png') center / contain no-repeat !important;
+        background-image: url('seal-minimal.png') !important;
+        filter: none !important; box-shadow: none !important; border: none !important; outline: none !important;
+      }
       </style>
 </body>
 </html>
