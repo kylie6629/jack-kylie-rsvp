@@ -7583,5 +7583,41 @@
       window.addEventListener('hashchange', function(){ setTimeout(show, 300); });
       setTimeout(show, 2500); })();
       </script>
+
+      <style>
+      /* Mobile fixes v2 — real selectors */
+      @media (max-width: 640px) {
+        .fh-card-text, .fh-card-note, .venue-leg p, .venue-leg .dim, .dress-code-line, .intro-line {
+          white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important;
+        }
+        .transport-list { display: block !important; }
+        .venue-leg, .venue-leg--card { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+        .venue-leg p, .venue-leg .dim { font-size: 16px !important; line-height: 1.7 !important; }
+        .fh-card { max-width: min(92vw, 560px) !important; margin-inline: auto !important; padding: 20px !important; }
+        .fh-card-photo img { width: 100% !important; height: auto !important; display: block !important; }
+        .vp-carousel { background: #f3ead8 !important; }
+        .vp-slide { aspect-ratio: 4/3 !important; background: #f3ead8 !important; }
+        .vp-slide img, .vp-track img { opacity: 1 !important; display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
+        .quick-nav { background: #F8F6F1 !important; }
+        .quick-nav { overflow-x: auto !important; padding-right: 20px !important; -webkit-overflow-scrolling: touch !important; }
+        .quick-nav a { font-size: 15px !important; }
+        .env-close-btn, .close-letter-btn, .env-reopen { position: fixed !important; left: 12px !important; bottom: 84px !important; top: auto !important; padding: 4px 10px !important; font-size: 0.75rem !important; z-index: 60 !important; }
+        .sticky-rsvp { height: 52px !important; font-size: 16px !important; width: calc(100% - 24px) !important; left: 12px !important; }
+        body { padding-bottom: 76px !important; }
+        .music-btn { bottom: 68px !important; left: 12px !important; }
+        .back-to-top { bottom: 68px !important; }
+        .fh-date { font-size: 15px !important; letter-spacing: 0.06em !important; white-space: nowrap !important; }
+        .dress-code-line { font-size: 15px !important; padding-inline: 16px !important; }
+        .venue-map-embed, .venue-map-embed iframe { height: 320px !important; width: 100% !important; }
+        .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+      }
+      .fh-center, .fh-title, .fh-date { opacity: 1 !important; }
+      </style>
+      <script>
+      (function(){ function show(){ document.querySelectorAll('.reveal-on-scroll,.reveal,.fade-in').forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; el.classList.add('revealed','in-view','visible'); }); }
+      window.addEventListener('load', function(){ setTimeout(show, 600); });
+      window.addEventListener('hashchange', function(){ setTimeout(show, 300); });
+      setTimeout(show, 2000); })();
+      </script>
 </body>
 </html>
