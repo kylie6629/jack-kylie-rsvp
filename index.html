@@ -7495,5 +7495,28 @@
       .eyebrow { font-family:"Cormorant Garamond",serif !important; }
       .fh-title, .env-names, .qn-brand, .footer-names { font-family:"Great Vibes",cursive !important; }
       </style>
+
+      <script>
+      (function(){
+        function setActive(){
+          var links=document.querySelectorAll('nav.quick-nav a[href^="#"]');
+          if(!links.length) return;
+          var target='#top';
+          if(window.scrollY>=200){
+            var ids=['top','schedule','menu','stroll','venue','transport','details','rsvp','contact','photos'];
+            var bestTop=-1e9;
+            ids.forEach(function(id){ var el=document.getElementById(id); if(!el) return; var r=el.getBoundingClientRect(); if(r.height===0 || getComputedStyle(el).display==='none') return; if(r.top<=160 && r.top>bestTop){bestTop=r.top;target='#'+id;} });
+            if(target==='#details') target='#venue';
+            if(target==='#menu'||target==='#stroll') target='#schedule';
+          }
+          links.forEach(function(a){
+            var on=a.getAttribute('href')===target;
+            a.classList.toggle('active', on);
+            if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+          });
+        }
+        setInterval(setActive,300); setTimeout(setActive,500);
+      })();
+      </script>
 </body>
 </html>
