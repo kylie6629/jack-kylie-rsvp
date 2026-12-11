@@ -248,7 +248,7 @@
         color-scheme: light;
         /* Text-size multiplier, fixed at 1: every font-size in this sheet
            is calc(<base> * var(--fs-scale)) at the size as designed. */
-        --fs-scale: 1.1;
+        --fs-scale: 1.0;
         --bg: #faf5ec;
         /* The one paper stock for the whole card: a warm white shared
            by the envelope's letter and every interior card (see the
@@ -7548,5 +7548,40 @@
       }
       .jk-seal--env .jk-logo-img { width: 96% !important; height: 96% !important; filter: brightness(0.55) sepia(0.4) saturate(1.2) !important; }
       </style>
+
+      <style>
+      /* Mobile fixes + font size restore */
+      :root { --fs-scale: 1.0 !important; }
+      html, body { overflow-x: hidden !important; }
+      img { max-width: 100% !important; }
+      @media (max-width: 640px) {
+        .transport-grid, .transport-cards { grid-template-columns: 1fr !important; }
+        .transport-grid > *, .transport-cards > * { min-width: 0 !important; width: 100% !important; box-sizing: border-box !important; }
+        nav.quick-nav { background: #F8F6F1 !important; }
+        nav.quick-nav .nav-links, nav.quick-nav ul { overflow-x: auto !important; padding-right: 16px !important; scrollbar-width: none !important; }
+        nav.quick-nav a { font-size: 0.8rem !important; white-space: nowrap !important; }
+        .env-close-btn, .close-letter-btn { top: 64px !important; font-size: 0.75rem !important; padding: 4px 10px !important; }
+        body { padding-bottom: 96px !important; }
+        .sticky-rsvp { height: 56px !important; }
+        .music-btn, .back-to-top { bottom: 104px !important; }
+        .fh-date, .date-line, .venue-subtitle { word-break: keep-all !important; }
+        .fh-date .d, .date-nowrap { white-space: nowrap !important; }
+        .dress-code-line { padding: 0 12px !important; font-size: 0.85rem !important; letter-spacing: 0.05em !important; }
+        .vp-carousel { background: #F8F6F1 !important; }
+        .vp-carousel img { opacity: 1 !important; display: block !important; object-fit: cover !important; width: 100% !important; height: 100% !important; }
+        .jk-seal--env { outline: none !important; -webkit-tap-highlight-color: transparent !important; }
+        .jk-seal--env:focus-visible { outline: 2px solid #B08F5E !important; outline-offset: 3px !important; border-radius: 50% !important; }
+        .map-embed, .map-frame, iframe.map { height: 320px !important; width: 100% !important; }
+        section { padding-top: 40px !important; padding-bottom: 40px !important; }
+      }
+      .reveal, .fade-in { opacity: 1 !important; transform: none !important; }
+      </style>
+      <script>
+      // Reveal fallback: show everything shortly after load/anchor jumps
+      (function(){ function show(){ document.querySelectorAll('.reveal,.fade-in,[data-reveal]').forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; el.classList.add('revealed','in-view','visible'); }); }
+      window.addEventListener('load', function(){ setTimeout(show, 600); });
+      window.addEventListener('hashchange', function(){ setTimeout(show, 300); });
+      setTimeout(show, 2500); })();
+      </script>
 </body>
 </html>
