@@ -1,0 +1,31 @@
+name: V6 selector fix
+on:
+  push:
+    paths:
+      - '.github/workflows/v6-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index.html CSS selectors
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          if 'v6-selector-fix' not in s:
+              css = """<style id="v6-selector-fix">html body *:not(#v6x):not(.env-seal):not(.jk-seal--env):not(.v6a):not(.v6b),html body *:not(#v6x):not(.env-seal):not(.jk-seal--env):not(.v6a):not(.v6b)::before,html body *:not(#v6x):not(.env-seal):not(.jk-seal--env):not(.v6a):not(.v6b)::after{border-radius:0!important}html body nav.quick-nav .qn-rsvp,html body .fold-tabs .fold-tab,html body section#top.hero .fh-card-photo,html body section#top.hero .fh-card-photo img{border-radius:0!important}html body .fh-title,html body .env-names,html body .footer-names,html body .qn-brand{font-family:'Pinyon Script',cursive!important}html body #schedule .schedule li{display:block!important;text-align:left!important}html body #schedule .schedule .what{text-align:left!important;margin:0!important}html body #schedule .schedule .time{color:#B08F5E!important;font-size:1.45rem!important;font-weight:700!important;text-align:left!important}html body #schedule .schedule .what-head{display:grid!important;grid-template-columns:6.8rem 1fr!important;column-gap:1rem!important;align-items:start!important;text-align:left!important;justify-content:start!important}html body #schedule .schedule .what-head .time{grid-column:1!important;grid-row:1/span 2!important;letter-spacing:.03em!important;margin:0!important;padding-top:.4rem!important}html body #schedule .schedule .what-head .zh{grid-column:2!important;grid-row:1!important;font-size:2rem!important;line-height:1.25!important;text-align:left!important;margin:0!important}html body #schedule .schedule .what-head .en{grid-column:2!important;grid-row:2!important;text-align:left!important;margin:0!important}html body #schedule .schedule .asides{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.55rem 1.1rem!important;margin-top:.6rem!important;text-align:left!important}html body #schedule .schedule .aside{text-align:left!important;margin:0!important}@media (max-width:640px){html body #schedule .schedule .what-head{grid-template-columns:5.2rem 1fr!important}html body #schedule .schedule .time{font-size:1.15rem!important}html body #schedule .schedule .what-head .zh{font-size:1.6rem!important}html body #schedule .schedule .asides{grid-template-columns:1fr!important}}</style>"""
+              s = s.replace('</body>', css + '</body>', 1)
+              p.write_text(s, encoding='utf-8')
+          PY
+      - name: Commit patch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "V6 selector fix: square corners and schedule layout"
+          git push
