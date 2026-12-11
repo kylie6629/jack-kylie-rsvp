@@ -4986,7 +4986,7 @@
           // the form stays visible with everything the guest typed
           // still in place, and an error message is shown instead.
           function timeLabel(code, otherInput) {
-            if (code === "together") return "跟大家<span class=\"nb\">一起</span>（約 15:00）";
+            if (code === "together") return "跟大家一起（約 15:00）";
             if (code === "1530") return "約 15:30";
             if (code === "1600") return "約 16:00";
             var other = otherInput && otherInput.value.trim();
@@ -6133,18 +6133,22 @@
           p.textContent = '您的回覆只會用於婚禮安排，不會分享給第三方。';
           submit.parentNode.insertBefore(p, submit.nextSibling);
         }
-        // Inline validation: mirror bottom error near focused field
+        // Inline validation: show ONE error, next to the field that needs fixing
+        // (or under the submit button for a network failure); older messages are cleared.
         var form = document.querySelector('form');
         if (form) form.addEventListener('submit', function(){
           setTimeout(function(){
-            var ae = document.activeElement;
-            var err = document.querySelector('.form-error, .error-msg, [role="alert"]');
-            if (ae && err && err.textContent.trim()) {
-              var holder = ae.closest('.field') || ae.parentNode;
-              var fe = holder.querySelector('.field-error');
-              if (!fe) { fe = document.createElement('p'); fe.className = 'field-error'; holder.appendChild(fe); }
-              fe.textContent = err.textContent.trim(); fe.classList.add('show');
-            }
+            document.querySelectorAll('.field-error').forEach(function(fe){ fe.textContent=''; fe.classList.remove('show'); });
+            var err = document.getElementById('form-error');
+            if (!err || !err.textContent.trim()) return;
+            var bad = form.querySelector('.field-invalid');
+            var holder = bad ? (bad.closest('.field') || bad.closest('.radio-row') || bad.parentNode) : null;
+            if (holder && holder.classList.contains('radio-row')) holder = holder;
+            if (!holder) { var sb = document.getElementById('submit-btn'); holder = sb ? sb.parentNode : null; }
+            if (!holder) return;
+            var fe = holder.querySelector(':scope > .field-error');
+            if (!fe) { fe = document.createElement('p'); fe.className = 'field-error'; holder.appendChild(fe); }
+            fe.textContent = err.textContent.trim(); fe.classList.add('show');
           }, 80);
         }, true);
       })();
