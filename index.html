@@ -5401,16 +5401,7 @@
         function update() {
           ticking = false;
           nav.classList.toggle("scrolled", window.scrollY > 8);
-          var current = null;
-          for (var i = 0; i < items.length; i++) {
-            if (items[i].el.getBoundingClientRect().top <= LINE) current = items[i];
-          }
-          items.forEach(function (it) {
-            var on = it === current;
-            it.link.classList.toggle("active", on);
-            if (on) it.link.setAttribute("aria-current", "true");
-            else it.link.removeAttribute("aria-current");
-          });
+          // active state is handled by the single scrollspy at the end of the page
         }
         function onScroll() {
           if (!ticking) {
@@ -6128,13 +6119,6 @@
           var dateEl = hero.querySelector('.hero-date, .date-line, p');
           (dateEl ? dateEl.parentNode : hero).appendChild(a);
         }
-        // Scrollspy fix: default home, track tabs
-        var navLinks = document.querySelectorAll('.quick-nav a');
-        function setActive(href){ navLinks.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === href); }); }
-        setActive('#top');
-        document.querySelectorAll('.fold-tab').forEach(function(t){
-          t.addEventListener('click', function(){ setActive(t.dataset.tab === '2' ? '#menu' : '#schedule'); });
-        });
         // Carousel wrap-around
         var dots = document.querySelectorAll('.vp-dot');
         var next = document.querySelector('.vp-next, [aria-label="下一張"]');
@@ -6250,20 +6234,6 @@
         }
         document.querySelectorAll('input[type="radio"]').forEach(function(r){ r.addEventListener('change', syncPets); });
         syncPets();
-        // single-active scrollspy
-        var links = Array.prototype.slice.call(document.querySelectorAll('.quick-nav a'));
-        function setOne(href){ links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === href); }); }
-        setOne('#top');
-        var obs = new IntersectionObserver(function(entries){
-          entries.forEach(function(en){
-            if (en.isIntersecting) {
-              var id = en.target.id;
-              var href = '#' + id;
-              if (links.some(function(l){ return l.getAttribute('href') === href; })) setOne(href);
-            }
-          });
-        }, { rootMargin: '-40% 0px -55% 0px' });
-        document.querySelectorAll('section[id], .block[id]').forEach(function(sec){ obs.observe(sec); });
       })();
       </script>
 
@@ -6314,15 +6284,6 @@
       .block:nth-of-type(even) { background: transparent !important; }
       .timeline .ev-title, .schedule .ev-title { font-family: "Noto Serif TC", serif !important; font-weight: 600 !important; }
       </style>
-      <script>
-      (function(){
-        // enforce single nav underline
-        setInterval(function(){
-          var act = document.querySelectorAll('.quick-nav a.active');
-          if (act.length > 1) { for (var i=1;i<act.length;i++) act[i].classList.remove('active'); }
-        }, 300);
-      })();
-      </script>
 
       <style>
       /* True full-bleed hero photo */
@@ -7455,34 +7416,11 @@
           var b=document.querySelector('.qn-brand'); if(b){ b.style.setProperty('font-family','"Great Vibes",cursive','important'); }
           var f=document.querySelector('.footer-names'); if(f){ f.style.setProperty('font-family','"Great Vibes",cursive','important'); }
         }
-        function singleActive(){
-          var act=document.querySelectorAll('nav.quick-nav a.active'); if(act.length<=1) return;
-          var secs=['top','schedule','venue','details','rsvp','contact','photos']; var best=null,bestTop=-1e9;
-          secs.forEach(function(id){ var el=document.getElementById(id); if(!el) return; var t=el.getBoundingClientRect().top; if(t<=140 && t>bestTop){bestTop=t;best=id;} });
-          act.forEach(function(a){ if(!best || a.getAttribute('href')!=='#'+best) a.classList.remove('active'); });
-        }
         if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
-        setTimeout(fix,800); setInterval(singleActive,400);
+        setTimeout(fix,800);
       })();
       </script>
 
-      <script>
-      (function(){
-        function setActive(){
-          var links=document.querySelectorAll('nav.quick-nav .qn-links a, nav.quick-nav a[href^="#"]');
-          if(!links.length) return;
-          var target='#top';
-          if(window.scrollY>=200){
-            var ids=['top','schedule','menu','stroll','venue','transport','details','rsvp','contact','photos'];
-            var bestTop=-1e9;
-            ids.forEach(function(id){ var el=document.getElementById(id); if(!el) return; var t=el.getBoundingClientRect().top; if(t<=160 && t>bestTop){bestTop=t;target='#'+id;} });
-            if(target==='#details') target='#venue';
-          }
-          links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')===target); });
-        }
-        setInterval(setActive,350); setTimeout(setActive,600);
-      })();
-      </script>
 
       <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
       <style>
@@ -7496,28 +7434,6 @@
       .fh-title, .env-names, .qn-brand, .footer-names { font-family:"Great Vibes",cursive !important; }
       </style>
 
-      <script>
-      (function(){
-        function setActive(){
-          var links=document.querySelectorAll('nav.quick-nav a[href^="#"]');
-          if(!links.length) return;
-          var target='#top';
-          if(window.scrollY>=200){
-            var ids=['top','schedule','menu','stroll','venue','transport','details','rsvp','contact','photos'];
-            var bestTop=-1e9;
-            ids.forEach(function(id){ var el=document.getElementById(id); if(!el) return; var r=el.getBoundingClientRect(); if(r.height===0 || getComputedStyle(el).display==='none') return; if(r.top<=160 && r.top>bestTop){bestTop=r.top;target='#'+id;} });
-            if(target==='#details') target='#venue';
-            if(target==='#menu'||target==='#stroll') target='#schedule';
-          }
-          links.forEach(function(a){
-            var on=a.getAttribute('href')===target;
-            a.classList.toggle('active', on);
-            if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
-          });
-        }
-        setInterval(setActive,300); setTimeout(setActive,500);
-      })();
-      </script>
 
       <style>
       /* Brand never carries the active underline */
@@ -7941,5 +7857,41 @@
         background-color: transparent !important; border-radius: 0 !important;
       }
       </style>
+<style id="nav-active-final">
+/* Nav underline — single source (Claude 2026-12-10). Design guideline v7.1: text never gold; gold only for thin lines. */
+nav.quick-nav a::after { display:none !important; }
+nav.quick-nav a:not([href="#rsvp"]):not(.qn-brand) { color:#7A6658 !important; border-bottom:1.5px solid transparent !important; }
+nav.quick-nav a:not([href="#rsvp"]):not(.qn-brand):hover { color:#3E2A20 !important; }
+nav.quick-nav a.active:not([href="#rsvp"]):not(.qn-brand) { color:#3E2A20 !important; border-bottom-color:#B08F5E !important; }
+nav.quick-nav a:focus:not(:focus-visible) { outline:none !important; }
+</style>
+<script id="nav-scrollspy-final">
+/* The only script that sets the nav's active item. Do not add another. */
+(function(){
+  var nav=document.querySelector('nav.quick-nav'); if(!nav) return;
+  function links(){ return Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.qn-brand)')); }
+  // anchor element -> nav href, in page order
+  var map=[['.folds-head','#schedule'],['#venue','#venue'],['#transport','#transport'],['#details','#venue'],['#rsvp','#rsvp'],['#contact','#contact'],['#photos','#photos']];
+  function current(){
+    var base=nav.getBoundingClientRect().bottom+24, target='#top';
+    map.forEach(function(m){ var el=document.querySelector(m[0]); if(el && el.getBoundingClientRect().top<=base) target=m[1]; });
+    if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-4 && document.querySelector('#photos')) target='#photos';
+    if(target==='#schedule'){ var t=document.querySelector('.fold-tab.is-active'); if(t && t.dataset.tab==='2') target='#menu'; }
+    return target;
+  }
+  var last=null;
+  function apply(){
+    var target=current(); if(target===last) return; last=target;
+    links().forEach(function(a){ var on=a.getAttribute('href')===target; a.classList.toggle('active',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  }
+  var ticking=false;
+  function req(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; apply(); }); } }
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('.fold-tab')) setTimeout(function(){ last=null; apply(); },0); });
+  nav.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('a'); if(a) a.blur(); });
+  last=null; apply(); setTimeout(function(){ last=null; apply(); },700);
+})();
+</script>
 <style id="mobile-fix">@media (max-width:640px){input,select,textarea{font-size:16px!important}.fold-tabs{flex-wrap:wrap!important}}</style></body>
 </html>
