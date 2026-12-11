@@ -1,30 +1,125 @@
-name: Inspect scrollspy v2
+name: Scrollspy fix
 on:
   push:
     paths:
       - '.github/workflows/v6-fix.yml'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
-  inspect:
+  patch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Print spy lines with context
+      - name: Fix nav scrollspy flicker and mobile nav fit
         run: |
           python3 - <<'PY'
-          import pathlib
-          s = pathlib.Path('index.html').read_text(encoding='utf-8')
-          lines = s.splitlines()
-          toks = ['onScroll','bestTop','LINE','clean','setActive','singleActive','updateNav','addEventListener','aria-current','photo.style','goTabs','function show','items','setInterval','scrolled']
-          hits = set()
-          for i, ln in enumerate(lines):
-              if any(t in ln for t in toks):
-                  for j in range(max(0,i-3), min(len(lines), i+4)):
-                      hits.add(j)
-          prev = -10
-          for i in sorted(hits):
-              if i > prev + 1:
-                  print('---')
-              print(f'{i+1}: {lines[i][:200]}')
-              prev = i
+          import pathlib, re
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          print('--- spy registrations before ---')
+          for ln in s.splitlines():
+              if 'setInterval' in ln or 'singleActive' in ln or 'setActive' in ln:
+                  print(repr(ln[:200]))
+          pats = [
+            (r'setInterval\(\s*clean\s*,\s*300\s*\);\s*setTimeout\(\s*clean\s*,\s*500\s*\);', True),
+            (r'setTimeout\(\s*fix\s*,\s*800\s*\);\s*setInterval\(\s*singleActive\s*,\s*400\s*\);', False),
+            (r'setInterval\(\s*setActive\s*,\s*350\s*\);', False),
+            (r"setInterval\(\s*setActive\s*,\s*300\s*\);\s*window\.addEventListener\(\s*['\"]resize['\"]\s*,\s*setActive\s*\);", False),
+          ]
+          for pat, required in pats:
+              s, n = re.subn(pat, '', s)
+              print('regex count', n, 'required', required, 'for', pat[:60])
+              if required:
+                  assert n >= 1, 'missing pattern: ' + pat
+          inject = '''<style id="scrollspy-fix">
+          nav.quick-nav a.active:not(.qn-rsvp),nav.quick-nav a[aria-current="true"]:not(.qn-rsvp){color:#3E2A20!important}
+          nav.quick-nav a.active,nav.quick-nav a[aria-current="true"]{border-bottom-color:transparent!important}
+          nav.quick-nav a.active::after,nav.quick-nav a[aria-current="true"]::after{opacity:0!important}
+          nav.quick-nav a.spy-on{color:#96702F!important;border-bottom-color:#B08F5E!important}
+          nav.quick-nav a.spy-on::after{opacity:1!important}
+          @media (max-width:640px){
+            html body nav.quick-nav{padding:6px 8px!important}
+            html body nav.quick-nav .qn-links{gap:4px!important;justify-content:center!important;mask-image:none!important;-webkit-mask-image:none!important}
+            html body nav.quick-nav a{font-size:11px!important;padding:6px 1px!important;letter-spacing:0!important;white-space:nowrap!important}
+            html body nav.quick-nav .qn-sep{display:none!important}
+            html body nav.quick-nav a[href="#rsvp"]{padding:6px 9px!important;font-size:11px!important}
+          }
+          @media (max-width:380px){
+            html body nav.quick-nav .qn-links{gap:3px!important}
+            html body nav.quick-nav a{font-size:10.5px!important}
+            html body nav.quick-nav a[href="#rsvp"]{padding:6px 7px!important;font-size:10.5px!important}
+          }
+          </style>
+          <script id="scrollspy-fix-js">
+          (function(){
+            var links = Array.prototype.slice.call(document.querySelectorAll('nav.quick-nav a[href^="#"]'));
+            var secs = [
+              {id:'top', hash:'#top'},
+              {id:'schedule', hash:'#schedule'},
+              {id:'venue', hash:'#venue'},
+              {id:'transport', hash:'#transport'},
+              {id:'rsvp', hash:'#rsvp'},
+              {id:'contact', hash:'#contact'},
+              {id:'photos', hash:'#photos'}
+            ];
+            function menuTabActive(){
+              var t = document.querySelector('.fold-tab[data-tab="2"]');
+              return !!(t && (t.classList.contains('is-active') || t.getAttribute('aria-selected') === 'true'));
+            }
+            function compute(){
+              var LINE = 160, best = null, bestTop = -1000000000;
+              for (var i = 0; i < secs.length; i++){
+                var el = document.getElementById(secs[i].id);
+                if (!el) continue;
+                var r = el.getBoundingClientRect();
+                if (r.height === 0) continue;
+                if (r.top <= LINE && r.top > bestTop){ bestTop = r.top; best = secs[i]; }
+              }
+              var doc = document.documentElement;
+              if (window.innerHeight + (window.scrollY || 0) >= doc.scrollHeight - 4) best = secs[secs.length - 1];
+              if (!best) best = secs[0];
+              var hash = best.hash;
+              if (best.id === 'schedule' && menuTabActive()) hash = '#menu';
+              return hash;
+            }
+            function apply(hash){
+              links.forEach(function(a){
+                var on = a.getAttribute('href') === hash;
+                a.classList.remove('active');
+                a.classList.toggle('spy-on', on);
+                if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+              });
+            }
+            function update(){ apply(compute()); }
+            window.addEventListener('scroll', update, {passive: true});
+            window.addEventListener('resize', update);
+            links.forEach(function(a){
+              a.addEventListener('click', function(){ apply(a.getAttribute('href')); setTimeout(update, 700); });
+            });
+            document.querySelectorAll('.fold-tab').forEach(function(t){
+              t.addEventListener('click', function(){ setTimeout(update, 60); });
+            });
+            setInterval(update, 400);
+            if (location.hash === '#menu'){
+              var mt = document.querySelector('.fold-tab[data-tab="2"]');
+              if (mt) mt.click();
+            }
+            update();
+          })();
+          </script>'''
+          if 'scrollspy-fix' not in s:
+              s = s.replace('</body>', inject + '</body>', 1)
+              print('scrollspy fix injected')
+          else:
+              print('already present')
+          p.write_text(s, encoding='utf-8')
+          print('patched ok')
           PY
+      - name: Commit patch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Fix nav scrollspy flicker: single scrollspy, menu tab-aware highlight, mobile nav fit"
+          git push
