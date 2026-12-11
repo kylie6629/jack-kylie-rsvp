@@ -4116,7 +4116,7 @@
              is the floating button at the bottom-right, not part of
              this row. -->
         <nav class="quick-nav" aria-label="快速跳轉">
-          <a href="#top">首頁</a><span class="qn-sep" aria-hidden="true">·</span><a href="#venue">場地</a><span class="qn-sep" aria-hidden="true">·</span><a href="#transport">交通</a><span class="qn-sep" aria-hidden="true">·</span><a href="#schedule">當天流程</a><span class="qn-sep" aria-hidden="true">·</span><a href="#menu">菜單</a><span class="qn-sep" aria-hidden="true">·</span><a href="#contact">聯絡窗口</a><span class="qn-sep" aria-hidden="true">·</span><a href="#photos">照片上傳</a><span class="qn-sep" aria-hidden="true">·</span><a href="#rsvp" class="qn-rsvp">敬請回覆</a>
+          <a href="#schedule">流程</a><a href="#venue">場地</a><a href="#contact">聯絡</a><a href="#photos">照片</a><a href="#rsvp" class="qn-rsvp">敬請回覆</a>
         </nav>
 
         <!-- Hero: fairytale first screen — the bride holding an
@@ -7864,6 +7864,7 @@ nav.quick-nav a:not([href="#rsvp"]):not(.qn-brand) { color:#7A6658 !important; b
 nav.quick-nav a:not([href="#rsvp"]):not(.qn-brand):hover { color:#3E2A20 !important; }
 nav.quick-nav a.active:not([href="#rsvp"]):not(.qn-brand) { color:#3E2A20 !important; border-bottom-color:#B08F5E !important; }
 nav.quick-nav a:focus:not(:focus-visible) { outline:none !important; }
+@media (max-width:640px){ nav.quick-nav, nav.quick-nav .qn-links { -webkit-mask-image:none !important; mask-image:none !important; justify-content:center !important; overflow:visible !important; } }
 </style>
 <script id="nav-scrollspy-final">
 /* The only script that sets the nav's active item. Do not add another. */
@@ -7871,12 +7872,12 @@ nav.quick-nav a:focus:not(:focus-visible) { outline:none !important; }
   var nav=document.querySelector('nav.quick-nav'); if(!nav) return;
   function links(){ return Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.qn-brand)')); }
   // anchor element -> nav href, in page order
-  var map=[['.folds-head','#schedule'],['#venue','#venue'],['#transport','#transport'],['#details','#venue'],['#rsvp','#rsvp'],['#contact','#contact'],['#photos','#photos']];
+  var map=[['.folds-head','#schedule'],['#venue','#venue'],['#transport','#venue'],['#details','#venue'],['#rsvp','#rsvp'],['#contact','#contact'],['#photos','#photos']];
   function current(){
     var base=nav.getBoundingClientRect().bottom+24, target='#top';
     map.forEach(function(m){ var el=document.querySelector(m[0]); if(el && el.getBoundingClientRect().top<=base) target=m[1]; });
     if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-4 && document.querySelector('#photos')) target='#photos';
-    if(target==='#schedule'){ var t=document.querySelector('.fold-tab.is-active'); if(t && t.dataset.tab==='2') target='#menu'; }
+    if(target==='#schedule' && nav.querySelector('a[href="#menu"]')){ var t=document.querySelector('.fold-tab.is-active'); if(t && t.dataset.tab==='2') target='#menu'; }
     return target;
   }
   var last=null;
