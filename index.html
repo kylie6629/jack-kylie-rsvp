@@ -4335,8 +4335,9 @@
 
           </section>
 <section class="block reveal-on-scroll" id="details">
-            <p class="eyebrow">DETAILS</p>
-            <h2 class="section-title">婚禮小提醒</h2>
+            <div class="section-title">
+              <span class="eyebrow">02 · DETAILS</span><h2>婚禮小提醒</h2>
+            </div>
             <div class="card-luxe">
               <div class="details-grid">
                 <p><span class="dk">證婚地點</span>戶外草皮證婚，午宴在餐廳室內用餐。</p>
@@ -7323,7 +7324,7 @@
       </style>
       <script>
       (function(){
-        var intros={'01':'從證婚到送客，一天的安排都在這裡','02':'證婚、午宴與場地資訊','DETAILS':'草皮、雨天、飲食這些小事，先看這裡','04':'有問題先找我們，當天也有人接應','05':'當天拍的照片，歡迎上傳分享'};
+        var intros={'01':'從證婚到送客，一天的安排都在這裡','02':'證婚、午宴與場地資訊','DETAILS':'草皮、雨天、飲食這些小事，先看這裡','02 · DETAILS':'草皮、雨天、飲食這些小事，先看這裡','04':'有問題先找我們，當天也有人接應','05':'當天拍的照片，歡迎上傳分享'};
         function heads(){
           document.querySelectorAll('.eyebrow').forEach(function(eb){
             var h2=eb.parentElement.querySelector('h2') || eb.nextElementSibling;
@@ -7332,7 +7333,7 @@
             var key=(eb.textContent.trim().slice(0,2));
             var rule=document.createElement('div'); rule.className='sec-rule'; rule.innerHTML='<i></i>';
             h2.after(rule);
-            var intro=intros[key]||intros[eb.textContent.trim()];
+            var intro=intros[eb.textContent.trim()]||intros[key];
             if(intro){ var p=document.createElement('p'); p.className='sec-intro'; p.textContent=intro; rule.after(p); }
           });
         }
@@ -7694,9 +7695,8 @@
       (function(){ function show(){ document.body.classList.add('revealed');
         document.querySelectorAll('img').forEach(function(i){ i.loading='eager'; i.style.opacity='1'; i.classList.add('loaded','is-visible'); });
         document.querySelectorAll('.reveal-on-scroll,.reveal').forEach(function(el){ el.classList.add('in-view','is-visible','in','loaded'); el.style.opacity='1'; el.style.transform='none'; }); }
-      window.addEventListener('load', show);
-      document.addEventListener('click', function(){ setTimeout(show, 300); });
-      var n=0; var iv=setInterval(function(){ show(); if(++n>10) clearInterval(iv); }, 500); })();
+      // perf: run once after load (was every 500ms for 5s + on every click, which made the envelope animation stutter)
+      window.addEventListener('load', show); })();
       </script>
 
       <style>
@@ -7743,8 +7743,8 @@
         document.body.classList.add('revealed'); }
       document.addEventListener('DOMContentLoaded', force);
       window.addEventListener('load', force);
-      document.addEventListener('click', function(){ setTimeout(force, 200); });
-      var n=0; var iv=setInterval(function(){ force(); if(++n>20) clearInterval(iv); }, 300); })();
+      // perf: no repeating timer / per-click rerun (CSS above already forces visibility with !important)
+      })();
       </script>
 
       <style>
@@ -7969,6 +7969,24 @@ html body nav.quick-nav .qn-links { flex:0 1 auto !important; margin-left:auto !
     var target=a.volume||0.5, t0=performance.now(); a.volume=0;
     (function step(now){ var k=Math.min(1,(now-t0)/1500); a.volume=target*k; if(k<1) requestAnimationFrame(step); })(t0);
   });
+})();
+</script>
+<style id="env-perf">
+/* perf: keep the moving envelope parts on their own GPU layers only while they move */
+.env-cover.opening .env-flap, .env-cover.opening .env-seal-wrap, .env-cover.zooming .env-letter,
+.env-cover.closing .env-flap, .env-cover.closing .env-letter { will-change: transform, opacity; }
+.env-seal-wrap { will-change: transform; }
+.env-cover.leaving, .env-cover.gone { will-change: opacity; }
+</style>
+<script id="env-predecode">
+/* perf: decode the letter picture and the first-screen photos while the guest is still looking at
+   the envelope, so opening and the hand-over to the page don't pause to decode big images */
+(function(){
+  function pre(){
+    var imgs=[].slice.call(document.querySelectorAll('.env-letter-art, #top img'));
+    imgs.forEach(function(i){ try{ i.loading='eager'; if(i.decode) i.decode().catch(function(){}); }catch(e){} });
+  }
+  if(document.readyState==='complete') setTimeout(pre,300); else window.addEventListener('load',function(){ setTimeout(pre,300); });
 })();
 </script>
 </body>
