@@ -1,28 +1,121 @@
-name: Inspect scrollspy
+name: Scrollspy fix
 on:
   push:
     paths:
       - '.github/workflows/v6-fix.yml'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
-  inspect:
+  patch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Print scrollspy script blocks
+      - name: Fix nav scrollspy flicker and mobile nav fit
         run: |
           python3 - <<'PY'
-          import re, pathlib
-          s = pathlib.Path('index.html').read_text(encoding='utf-8')
-          lines = s.splitlines()
-          toks = ['onScroll','bestTop','LINE','setInterval','singleActive','photo.style','function clean','function fix','addEventListener']
-          blocks = [(m.start(), m.end()) for m in re.finditer(r'<script[^>]*>.*?</script>', s, re.S)]
-          print('total script blocks:', len(blocks))
-          for bi,(a,b) in enumerate(blocks):
-              body = s[a:b]
-              if any(t in body for t in toks):
-                  start_line = s[:a].count('\n')+1
-                  print(f'=== BLOCK {bi} starts line {start_line} len {b-a} ===')
-                  for i,ln in enumerate(body.splitlines()):
-                      print(f'{start_line+i}: {ln[:220]}')
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          reps = [
+            ('setTimeout(fix,800); setInterval(singleActive,400);', ''),
+            ('setInterval(setActive,350);', ''),
+            ("setInterval(setActive,300); window.addEventListener('resize',setActive);", ''),
+            ("setInterval(clean,300); window.addEventListener('resize',clean);", ''),
+          ]
+          for a, b in reps:
+              n = s.count(a)
+              print('anchor count', n, 'for', a[:50])
+              assert n >= 1, 'missing anchor: ' + a
+              s = s.replace(a, b)
+          inject = '''<style id="scrollspy-fix">
+          nav.quick-nav a.active:not(.qn-rsvp),nav.quick-nav a[aria-current="true"]:not(.qn-rsvp){color:#3E2A20!important}
+          nav.quick-nav a.active,nav.quick-nav a[aria-current="true"]{border-bottom-color:transparent!important}
+          nav.quick-nav a.active::after,nav.quick-nav a[aria-current="true"]::after{opacity:0!important}
+          nav.quick-nav a.spy-on{color:#96702F!important;border-bottom-color:#B08F5E!important}
+          nav.quick-nav a.spy-on::after{opacity:1!important}
+          @media (max-width:640px){
+            html body nav.quick-nav{padding:6px 8px!important}
+            html body nav.quick-nav .qn-links{gap:4px!important;justify-content:center!important;mask-image:none!important;-webkit-mask-image:none!important}
+            html body nav.quick-nav a{font-size:11px!important;padding:6px 1px!important;letter-spacing:0!important;white-space:nowrap!important}
+            html body nav.quick-nav .qn-sep{display:none!important}
+            html body nav.quick-nav a[href="#rsvp"]{padding:6px 9px!important;font-size:11px!important}
+          }
+          @media (max-width:380px){
+            html body nav.quick-nav .qn-links{gap:3px!important}
+            html body nav.quick-nav a{font-size:10.5px!important}
+            html body nav.quick-nav a[href="#rsvp"]{padding:6px 7px!important;font-size:10.5px!important}
+          }
+          </style>
+          <script id="scrollspy-fix-js">
+          (function(){
+            var links = Array.prototype.slice.call(document.querySelectorAll('nav.quick-nav a[href^="#"]'));
+            var secs = [
+              {id:'top', hash:'#top'},
+              {id:'schedule', hash:'#schedule'},
+              {id:'venue', hash:'#venue'},
+              {id:'transport', hash:'#transport'},
+              {id:'rsvp', hash:'#rsvp'},
+              {id:'contact', hash:'#contact'},
+              {id:'photos', hash:'#photos'}
+            ];
+            function menuTabActive(){
+              var t = document.querySelector('.fold-tab[data-tab="2"]');
+              return !!(t && (t.classList.contains('is-active') || t.getAttribute('aria-selected') === 'true'));
+            }
+            function compute(){
+              var LINE = 160, best = null, bestTop = -1000000000;
+              for (var i = 0; i < secs.length; i++){
+                var el = document.getElementById(secs[i].id);
+                if (!el) continue;
+                var r = el.getBoundingClientRect();
+                if (r.height === 0) continue;
+                if (r.top <= LINE && r.top > bestTop){ bestTop = r.top; best = secs[i]; }
+              }
+              var doc = document.documentElement;
+              if (window.innerHeight + (window.scrollY || 0) >= doc.scrollHeight - 4) best = secs[secs.length - 1];
+              if (!best) best = secs[0];
+              var hash = best.hash;
+              if (best.id === 'schedule' && menuTabActive()) hash = '#menu';
+              return hash;
+            }
+            function apply(hash){
+              links.forEach(function(a){
+                var on = a.getAttribute('href') === hash;
+                a.classList.remove('active');
+                a.classList.toggle('spy-on', on);
+                if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+              });
+            }
+            function update(){ apply(compute()); }
+            window.addEventListener('scroll', update, {passive: true});
+            window.addEventListener('resize', update);
+            links.forEach(function(a){
+              a.addEventListener('click', function(){ apply(a.getAttribute('href')); setTimeout(update, 700); });
+            });
+            document.querySelectorAll('.fold-tab').forEach(function(t){
+              t.addEventListener('click', function(){ setTimeout(update, 60); });
+            });
+            setInterval(update, 400);
+            if (location.hash === '#menu'){
+              var mt = document.querySelector('.fold-tab[data-tab="2"]');
+              if (mt) mt.click();
+            }
+            update();
+          })();
+          </script>'''
+          if 'scrollspy-fix' not in s:
+              s = s.replace('</body>', inject + '</body>', 1)
+              print('scrollspy fix injected')
+          else:
+              print('already present')
+          p.write_text(s, encoding='utf-8')
+          print('patched ok')
           PY
+      - name: Commit patch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Fix nav scrollspy flicker: single scrollspy, menu tab-aware highlight, mobile nav fit"
+          git push
