@@ -7384,7 +7384,7 @@
       </style>
       <script>
       (function(){
-        var intros={'01':'從證婚到送客，一天的安排都在這裡','02':'2027 年 4 月 17 日（週六），新月梧桐三義店','DETAILS':'草皮、雨天、飲食這些小事，先看這裡','03':'請於 2026 年 12 月 31 日前回覆','04':'有問題先找我們，當天也有人接應','05':'當天拍的照片，歡迎上傳分享'};
+        var intros={'01':'從證婚到送客，一天的安排都在這裡','02':'證婚、午宴與場地資訊','DETAILS':'草皮、雨天、飲食這些小事，先看這裡','03':'請於 2026 年 12 月 31 日前回覆','04':'有問題先找我們，當天也有人接應','05':'當天拍的照片，歡迎上傳分享'};
         function heads(){
           document.querySelectorAll('.eyebrow').forEach(function(eb){
             var h2=eb.parentElement.querySelector('h2') || eb.nextElementSibling;
@@ -7651,5 +7651,81 @@
       window.addEventListener('hashchange', function(){ setTimeout(show, 200); });
       setTimeout(show, 1500); })();
       </script>
+
+      <style>
+      /* Seal: remove square frame entirely */
+      .env-seal-wrap, .env-seal, .jk-seal--env {
+        border: none !important; outline: none !important; border-radius: 50% !important;
+        overflow: hidden !important; -webkit-tap-highlight-color: transparent !important;
+        background-clip: padding-box !important;
+      }
+      .env-seal-wrap { background: transparent !important; box-shadow: none !important; }
+      .jk-seal--env { box-shadow: 0 6px 14px rgba(92,64,51,0.30), inset 0 2px 3px rgba(255,255,255,0.5), inset 0 -4px 8px rgba(122,90,40,0.3) !important; }
+      .env-seal-wrap:focus, .env-seal-wrap:focus-visible, .jk-seal--env:focus, .jk-seal--env:focus-visible {
+        outline: none !important; box-shadow: 0 0 0 3px rgba(176,143,94,0.55) !important; border-radius: 50% !important;
+      }
+      .env-seal::before { border: none !important; }
+      </style>
+
+      <style>
+      /* Mobile fixes v4 */
+      .reveal-on-scroll, .reveal { opacity: 1 !important; transform: none !important; }
+      img { opacity: 1 !important; visibility: visible !important; filter: none !important; max-width: 100% !important; }
+      .fh-photo { filter: saturate(1.20) contrast(1.05) brightness(0.65) !important; }
+      .vp-slide { background: #e9dfc9 !important; }
+      .vp-slide img { width: 100% !important; height: auto !important; aspect-ratio: 4/3 !important; object-fit: cover !important; }
+      .vp-slide::after { opacity: 0 !important; }
+      @media (max-width: 640px) {
+        #details .details-grid p { grid-template-columns: 1fr !important; gap: 4px !important; }
+        #details .details-grid p * { white-space: normal !important; overflow-wrap: break-word !important; min-width: 0 !important; text-align: left !important; }
+        p, li, dd, td { white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; }
+        .fh-date { white-space: nowrap !important; }
+        .fh-card { width: min(92vw, 560px) !important; margin-inline: auto !important; box-sizing: border-box !important; overflow: hidden !important; }
+        .fh-card-text { white-space: normal !important; overflow-wrap: break-word !important; }
+        .fh-card img { width: 100% !important; height: auto !important; display: block !important; }
+        #env-close { width: auto !important; max-width: 170px !important; display: inline-flex !important; left: 12px !important; right: auto !important; top: auto !important; bottom: 84px !important; padding: 8px 14px !important; font-size: 14px !important; z-index: 60 !important; }
+        .quick-nav .qn-brand, .quick-nav .brand { font-size: 17px !important; }
+        .quick-nav a { font-size: 14px !important; padding: 6px 7px !important; }
+        .quick-nav { gap: 2px !important; overflow-x: auto !important; padding-right: 16px !important; }
+        .sticky-rsvp { height: 52px !important; }
+        body { padding-bottom: 76px !important; }
+        .music-btn { bottom: 68px !important; left: 12px !important; }
+        .back-to-top { bottom: 68px !important; right: 12px !important; }
+        html, body { overflow-x: hidden !important; }
+        section, main, .venue-info, .venue-leg { max-width: 100% !important; box-sizing: border-box !important; }
+        .venue-leg p { font-size: 16px !important; line-height: 1.7 !important; }
+      }
+      </style>
+      <script>
+      (function(){ function show(){ document.body.classList.add('revealed');
+        document.querySelectorAll('img').forEach(function(i){ i.loading='eager'; i.style.opacity='1'; i.classList.add('loaded','is-visible'); });
+        document.querySelectorAll('.reveal-on-scroll,.reveal').forEach(function(el){ el.classList.add('in-view','is-visible','in','loaded'); el.style.opacity='1'; el.style.transform='none'; }); }
+      window.addEventListener('load', function(){ setTimeout(show, 300); });
+      window.addEventListener('hashchange', function(){ setTimeout(show, 200); });
+      setTimeout(show, 1200); })();
+      </script>
+
+      <style>
+      /* Remove nav brand + hero CTA button */
+      .qn-brand, nav.quick-nav .qn-brand { display: none !important; }
+      .hero-cta, .fh-cta, section#top.hero .fh-center a[href="#rsvp"], .hero-rsvp-btn { display: none !important; }
+      </style>
+      <script>
+      (function(){ function kill(){ document.querySelectorAll('.qn-brand').forEach(function(el){ el.remove(); });
+        document.querySelectorAll('.hero-cta,.fh-cta').forEach(function(el){ el.remove(); }); }
+      window.addEventListener('load', kill); setTimeout(kill, 800); setTimeout(kill, 2000); })();
+      </script>
+
+      <style>
+      /* Invitation text: balanced breaks + card padding on mobile */
+      @media (max-width: 640px) {
+        .fh-card { padding: 28px 24px !important; }
+        .fh-card-text, .fh-card-note, .intro-line {
+          max-width: 19em !important; margin-inline: auto !important;
+          text-align: center !important; line-height: 1.9 !important;
+          text-wrap: balance !important;
+        }
+      }
+      </style>
 </body>
 </html>
