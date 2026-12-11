@@ -7927,5 +7927,11 @@ html body section#top.hero .fh-center::before { z-index:0 !important; }
 html body section#top.hero .fh-center > * { position:relative; z-index:1; }
 html body section#top.hero .fh-shade { background:radial-gradient(ellipse 60% 38% at 50% 42%, rgba(40,28,18,0.38), rgba(40,28,18,0) 70%), linear-gradient(rgba(40,30,18,0.18), rgba(40,30,18,0.05) 40%, rgba(40,30,18,0.28)) !important; opacity:1 !important; }
 </style>
+<style id="transport-v71">
+/* 交通資訊: four cards span the same width as the map below; every card keeps its full frame */
+html body #transport .venue-simple { width:100% !important; max-width:none !important; margin-left:0 !important; margin-right:0 !important; grid-template-columns:1fr 1fr !important; gap:16px !important; }
+html body #transport .venue-simple .venue-leg { border-bottom:1px solid #D8C9B2 !important; margin:0 !important; }
+@media (max-width:640px){ html body #transport .venue-simple { grid-template-columns:1fr !important; } }
+</style>
 <style id="mobile-fix">@media (max-width:640px){input,select,textarea{font-size:16px!important}.fold-tabs{flex-wrap:wrap!important}}</style></body>
 </html>
