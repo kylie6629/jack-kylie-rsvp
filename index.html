@@ -7759,5 +7759,16 @@
       .fh-photo { margin-top: 0 !important; }
       body { padding-top: 52px !important; }
       </style>
+
+      <style>
+      /* Seal truly champagne gold: tint disc + logo */
+      .env-seal, .jk-seal--env {
+        background: radial-gradient(ellipse 90% 60% at 50% 16%, rgba(255,255,255,0.5), rgba(255,255,255,0) 55%), radial-gradient(circle at 50% 50%, #D9BC82, #C9A86A 65%, #B08F5E) !important;
+      }
+      .jk-seal--env .jk-logo-img, .env-seal img {
+        filter: sepia(0.55) saturate(1.9) hue-rotate(-12deg) brightness(0.92) contrast(1.05) !important;
+        mix-blend-mode: multiply !important;
+      }
+      </style>
 </body>
 </html>
