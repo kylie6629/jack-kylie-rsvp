@@ -7727,5 +7727,15 @@
         }
       }
       </style>
+
+      <style>
+      /* Stroll spots: stack on mobile, clean text flow */
+      @media (max-width: 640px) {
+        .spot-item { display: block !important; }
+        .spot-item img { width: 100% !important; height: auto !important; display: block !important; margin-bottom: 10px !important; }
+        .spot-text { display: block !important; line-height: 1.8 !important; text-wrap: pretty !important; line-break: strict !important; }
+        #stroll p, .stroll-intro { text-wrap: pretty !important; line-break: strict !important; }
+      }
+      </style>
 </body>
 </html>
