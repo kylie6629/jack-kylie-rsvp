@@ -7435,5 +7435,30 @@
         setTimeout(tp,700);
       })();
       </script>
+
+      <style>
+      /* Final fixes 2026-12-10: script wordmark nav+footer, transport text width, single nav underline */
+      nav.quick-nav a.qn-brand, .quick-nav .qn-brand { font-family:"Great Vibes",cursive !important; font-size:1.7rem !important; font-weight:400 !important; }
+      footer .footer-names, .site-footer .footer-names, p.footer-names { font-family:"Great Vibes",cursive !important; font-size:2.9rem !important; font-weight:400 !important; }
+      #transport .venue-leg { display:block !important; }
+      #transport .venue-leg .zh, #transport .venue-leg .k { max-width:none !important; width:auto !important; }
+      .tp-link { display:block !important; margin-top:12px !important; }
+      </style>
+      <script>
+      (function(){
+        function fix(){
+          var b=document.querySelector('.qn-brand'); if(b){ b.style.setProperty('font-family','"Great Vibes",cursive','important'); }
+          var f=document.querySelector('.footer-names'); if(f){ f.style.setProperty('font-family','"Great Vibes",cursive','important'); }
+        }
+        function singleActive(){
+          var act=document.querySelectorAll('nav.quick-nav a.active'); if(act.length<=1) return;
+          var secs=['top','schedule','venue','details','rsvp','contact','photos']; var best=null,bestTop=-1e9;
+          secs.forEach(function(id){ var el=document.getElementById(id); if(!el) return; var t=el.getBoundingClientRect().top; if(t<=140 && t>bestTop){bestTop=t;best=id;} });
+          act.forEach(function(a){ if(!best || a.getAttribute('href')!=='#'+best) a.classList.remove('active'); });
+        }
+        if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
+        setTimeout(fix,800); setInterval(singleActive,400);
+      })();
+      </script>
 </body>
 </html>
