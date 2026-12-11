@@ -7325,5 +7325,47 @@
       .fh-card-photo { overflow:visible !important; }
       .fh-card-photo img { width:100% !important; height:auto !important; object-fit:contain !important; object-position:center center !important; aspect-ratio:auto !important; }
       </style>
+
+      <style>
+      /* Nav v2 (Kylie approved gold version 2026-12-10): brand left, items right, gold RSVP, compact */
+      nav.quick-nav { display:flex !important; align-items:center !important; gap:18px !important; padding:9px 22px !important; background:rgba(248,246,241,0.94) !important; backdrop-filter:blur(8px) !important; border-bottom:1px solid #E7DCC8 !important; }
+      .qn-brand { font-family:"Cormorant Garamond",serif !important; font-size:1.35rem !important; color:#3E2A20 !important; text-decoration:none !important; white-space:nowrap !important; }
+      .qn-brand .amp { color:#B08F5E !important; }
+      .qn-links { display:flex !important; align-items:center !important; gap:20px !important; margin-left:auto !important; }
+      nav.quick-nav .qn-sep { display:none !important; }
+      nav.quick-nav a { padding-bottom:3px !important; border-bottom:2px solid transparent !important; }
+      nav.quick-nav a.active, nav.quick-nav a[aria-current="true"] { color:#96702F !important; border-bottom-color:#B08F5E !important; }
+      @media (max-width:760px){
+        nav.quick-nav { padding:8px 14px !important; gap:12px !important; }
+        .qn-brand { font-size:1.1rem !important; }
+        .qn-links { overflow-x:auto !important; -webkit-overflow-scrolling:touch !important; scrollbar-width:none !important; gap:16px !important; }
+        .qn-links::-webkit-scrollbar { display:none !important; }
+        .qn-links a { white-space:nowrap !important; }
+      }
+      </style>
+      <script>
+      (function(){
+        function nav2(){
+          var nav=document.querySelector('nav.quick-nav'); if(!nav||nav.querySelector('.qn-brand')) return;
+          var brand=document.createElement('a'); brand.className='qn-brand'; brand.href='#top'; brand.innerHTML='Jack <span class="amp">&amp;</span> Kylie';
+          var links=document.createElement('div'); links.className='qn-links';
+          Array.prototype.slice.call(nav.childNodes).forEach(function(n){ links.appendChild(n); });
+          nav.appendChild(brand); nav.appendChild(links);
+        }
+        if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',nav2); else nav2();
+        setTimeout(nav2,600);
+      })();
+      </script>
+
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+      <style>
+      /* Jack & Kylie wordmark unified in script font (Kylie 2026-12-10): envelope, cover, nav brand, footer */
+      .fh-title, .env-names, .footer-names, .qn-brand, footer h2, .site-footer h2 { font-family:'Great Vibes', cursive !important; font-weight:400 !important; letter-spacing:0.01em !important; }
+      html body section#top.hero .fh-title { font-size:clamp(3.4rem,9vw,6rem) !important; }
+      .env-names { font-size:clamp(2.4rem,7vw,3.4rem) !important; }
+      .footer-names, footer h2, .site-footer h2 { font-size:2.7rem !important; }
+      .qn-brand { font-size:1.55rem !important; }
+      </style>
 </body>
 </html>
