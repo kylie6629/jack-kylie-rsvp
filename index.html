@@ -7518,5 +7518,17 @@
         setInterval(setActive,300); setTimeout(setActive,500);
       })();
       </script>
+
+      <style>
+      /* Brand never carries the active underline */
+      nav.quick-nav a.qn-brand::after { opacity:0 !important; }
+      nav.quick-nav a.qn-brand { border-bottom-color:transparent !important; color:#3E2A20 !important; }
+      </style>
+      <script>
+      (function(){
+        function clean(){ var b=document.querySelector('.qn-brand'); if(b){ b.classList.remove('active'); b.removeAttribute('aria-current'); } }
+        setInterval(clean,300); setTimeout(clean,500);
+      })();
+      </script>
 </body>
 </html>
