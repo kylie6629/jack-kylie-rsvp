@@ -7367,5 +7367,34 @@
       .footer-names, footer h2, .site-footer h2 { font-size:2.7rem !important; }
       .qn-brand { font-size:1.55rem !important; }
       </style>
+
+      <style>
+      /* Unified section headers (Kylie approved 2026-12-10): eyebrow + title + gold rule + one-line intro */
+      .eyebrow { display:block !important; text-align:center !important; color:#B08F5E !important; letter-spacing:0.32em !important; text-indent:0.32em; font-family:"Cormorant Garamond",serif !important; font-size:0.95rem !important; margin-bottom:10px !important; }
+      .folds-head h2, .section-title, section .card-luxe > h2, .venue-head h2 { text-align:center !important; color:#3E2A20 !important; font-family:"Noto Serif TC",serif !important; }
+      .sec-rule { display:flex !important; align-items:center !important; justify-content:center !important; gap:10px !important; margin:14px auto 10px !important; }
+      .sec-rule::before, .sec-rule::after { content:"" !important; width:56px !important; height:1px !important; background:#B08F5E !important; }
+      .sec-rule i { width:7px !important; height:7px !important; background:#B08F5E !important; transform:rotate(45deg) !important; display:block !important; }
+      .sec-intro { text-align:center !important; color:#7A6658 !important; margin:0 auto 22px !important; max-width:34em !important; line-height:1.8 !important; }
+      </style>
+      <script>
+      (function(){
+        var intros={'01':'從證婚到送客，一天的安排都在這裡','02':'2027 年 4 月 17 日（週六），新月梧桐三義店','DETAILS':'草皮、雨天、飲食這些小事，先看這裡','03':'請於 2026 年 12 月 31 日前回覆','04':'有問題先找我們，當天也有人接應','05':'當天拍的照片，歡迎上傳分享'};
+        function heads(){
+          document.querySelectorAll('.eyebrow').forEach(function(eb){
+            var h2=eb.parentElement.querySelector('h2') || eb.nextElementSibling;
+            if(!h2 || h2.classList.contains('env-names')) return;
+            if(h2.nextElementSibling && h2.nextElementSibling.classList.contains('sec-rule')) return;
+            var key=(eb.textContent.trim().slice(0,2));
+            var rule=document.createElement('div'); rule.className='sec-rule'; rule.innerHTML='<i></i>';
+            h2.after(rule);
+            var intro=intros[key]||intros[eb.textContent.trim()];
+            if(intro){ var p=document.createElement('p'); p.className='sec-intro'; p.textContent=intro; rule.after(p); }
+          });
+        }
+        if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',heads); else heads();
+        setTimeout(heads,700);
+      })();
+      </script>
 </body>
 </html>
