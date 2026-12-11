@@ -4320,7 +4320,7 @@
                   </div>
                   <div class="venue-leg venue-leg--card venue-leg--train">
                     <p class="k">火車</p>
-                    <p class="zh">三義車站下車，轉乘計程車約 2.9 公里、<span class="nb">6 分鐘抵達</span>。</p>
+                    <p class="zh">三義車站下車，轉乘計程車約 <span class="nb">2.9 公里</span>、<span class="nb">6 分鐘抵達</span>。</p>
                   </div>
                   <div class="venue-leg fare">
                     <p class="k">車資補助</p>
@@ -7853,5 +7853,21 @@
       document.addEventListener('click', function(){ setTimeout(force, 200); });
       var n=0; var iv=setInterval(function(){ force(); if(++n>20) clearInterval(iv); }, 300); })();
       </script>
+
+      <style>
+      /* Desktop overflow + seal gold */
+      html, body { overflow-x: hidden !important; }
+      main, .page { max-width: min(960px, 100%) !important; margin-inline: auto !important; box-sizing: border-box !important; }
+      .fh-title { font-size: clamp(48px, 9vw, 96px) !important; max-width: 100% !important; }
+      .fh-photo, .fh-photo img { width: 100% !important; max-width: 100% !important; }
+      .vp-track, .vp-carousel, .arch, .fh-card { max-width: 100% !important; box-sizing: border-box !important; }
+      .env-seal, .jk-seal--env {
+        background: radial-gradient(circle at 35% 30%, #f0dcab, #C9A86A 55%, #a9854e) !important;
+        filter: sepia(1) saturate(3.5) hue-rotate(-12deg) brightness(0.8) contrast(1.05) !important;
+      }
+      .env-seal::after, .jk-seal--env::after {
+        filter: sepia(1) saturate(3.5) hue-rotate(-12deg) brightness(0.8) contrast(1.05) !important;
+      }
+      </style>
 </body>
 </html>
